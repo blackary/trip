@@ -1,5 +1,22 @@
 ---
 type: FeatureCollection
+loops:
+  1:
+    name: Great Lakes
+    summary: From Indiana through Michigan, Wisconsin, Minnesota, Iowa, and Illinois.
+  2:
+    name: Appalachia
+    summary: From Ohio to New River Gorge, the Smokies, Nashville, and Mammoth Cave.
+  3:
+    name: Northeast
+    summary: Niagara, the mountains of New England, the Maine coast, and down to Washington, D.C.
+  4:
+    name: Northwest
+    summary: Yellowstone and the Olympic Peninsula. The full route is still being filled in.
+  5:
+    name: Southeast
+    summary: Williamsburg and the Orlando area, from separate outings.
+    connect: false
 features:
 - type: Feature
   properties:
@@ -24,6 +41,7 @@ features:
 - type: Feature
   properties:
     name: Mackinaw Mill Creek Campground
+    overnight: true
     loop: 1
     future: false
   geometry:
@@ -34,6 +52,8 @@ features:
 - type: Feature
   properties:
     name: Big Bay State Park
+    state: Wisconsin
+    overnight: true
     loop: 1
     future: false
   geometry:
@@ -112,11 +132,11 @@ features:
     name: West Lafayette, Indiana, United States
     loop: 2
     future: false
-    geometry:
-      type: Point
-      coordinates:
-        - -86.950236
-        - 40.44845
+  geometry:
+    type: Point
+    coordinates:
+      - -86.950236
+      - 40.44845
 - type: Feature
   properties:
     name: The Grazing Ground Dayton
@@ -130,6 +150,7 @@ features:
 - type: Feature
   properties:
     name: River Expeditions Cabins & Camping
+    overnight: true
     loop: 2
     future: false
   geometry:
@@ -140,6 +161,7 @@ features:
 - type: Feature
   properties:
     name: Cades Cove Campground
+    overnight: true
     loop: 2
     future: false
   geometry:
@@ -150,6 +172,7 @@ features:
 - type: Feature
   properties:
     name: Nashville KOA Resort
+    overnight: true
     loop: 2
     future: false
   geometry:
@@ -160,6 +183,7 @@ features:
 - type: Feature
   properties:
     name: Mammoth Cave Horse Camp
+    overnight: true
     loop: 2
     future: false
   geometry:
@@ -230,6 +254,7 @@ features:
 - type: Feature
   properties:
     name: HTR Niagara
+    overnight: true
     loop: 3
     future: false
   geometry:
@@ -280,6 +305,7 @@ features:
 - type: Feature
   properties:
     name: Schoodic Woods Campground
+    overnight: true
     loop: 3
     future: false
   geometry:
@@ -290,6 +316,8 @@ features:
 - type: Feature
   properties:
     name: Seawall Campground
+    state: Maine
+    overnight: true
     loop: 3
     future: false
   geometry:
@@ -300,6 +328,7 @@ features:
 - type: Feature
   properties:
     name: Harold Parker State Forest
+    overnight: true
     loop: 3
     future: false
   geometry:
@@ -320,6 +349,8 @@ features:
 - type: Feature
   properties:
     name: Harvest Hosts Stay
+    state: Rhode Island
+    overnight: true
     loop: 3
     future: false
   geometry:
@@ -330,6 +361,7 @@ features:
 - type: Feature
   properties:
     name: Marble House
+    state: Rhode Island
     loop: 3
     future: false
   geometry:
@@ -390,6 +422,7 @@ features:
 - type: Feature
   properties:
     name: Liberty Harbor RV Park
+    overnight: true
     loop: 3
     future: false
   geometry:
@@ -420,6 +453,7 @@ features:
 - type: Feature
   properties:
     name: Harvest Hosts Stay
+    overnight: true
     loop: 3
     future: false
   geometry:
@@ -440,6 +474,7 @@ features:
 - type: Feature
   properties:
     name: Lake Fairfax Park Campground
+    overnight: true
     loop: 3
     future: false
   geometry:
@@ -457,3 +492,43 @@ features:
     coordinates:
       - -86.9125
       - 40.4419444
+- type: Feature
+  properties:
+    name: Yellowstone National Park
+    loop: 4
+    future: false
+    note: We visited Old Faithful, Grand Prismatic Spring, Fairy Falls, Porcelain Basin, Lamar Valley, and the Grand Canyon of the Yellowstone.
+  geometry:
+    type: Point
+    coordinates:
+      - -110.828630
+      - 44.459670
+- type: Feature
+  properties:
+    name: Olympic National Park
+    loop: 4
+    note: We visited the Queets and Quinault area on the park's southwest side.
+  geometry:
+    type: Point
+    coordinates:
+      - -123.820854
+      - 47.504959
+- type: Feature
+  properties:
+    name: Williamsburg
+    loop: 5
+  geometry:
+    type: Point
+    coordinates:
+      - -76.707457
+      - 37.270702
+- type: Feature
+  properties:
+    name: Orlando area
+    loop: 5
+    overnight: true
+  geometry:
+    type: Point
+    coordinates:
+      - -81.526272
+      - 28.379189
