@@ -7,13 +7,13 @@ let jurisdictions;
 let loopNames;
 let loops;
 let tripStates;
+let visitedStates;
 let selectedLoop = "all";
 let stateFilter = "all";
 let displayedStops = [];
 let scopedStatuses;
 let selectedStop;
 let map;
-let stateLayer;
 const routeLayers = new Map();
 const markers = new Map();
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -151,46 +151,48 @@ function renderStops() {
 }
 
 function renderStates() {
-  const stateRows = tripStates.map((name) => ({ name, status: scopedStatuses.get(name) || "unlogged" }));
-  const overnight = stateRows.filter((state) => state.status === "overnight").length;
-  const hasPlanned = stateRows.some((state) => state.status === "planned");
-  if (!hasPlanned && stateFilter === "planned") {
-    stateFilter = "all";
-    if (document.activeElement === ui["state-filters"].querySelector('[data-status="planned"]')) {
-      ui["state-filters"].querySelector('[data-status="all"]').focus();
-    }
-  }
-  for (const button of ui["state-filters"].querySelectorAll("button")) {
-    button.hidden = button.dataset.status === "planned" && !hasPlanned;
-    button.setAttribute("aria-pressed", String(button.dataset.status === stateFilter));
-  }
+  const stateRows = tripStates.map((name) => ({
+    name,
+    visited: visitedStates.has(name),
+    overnight: scopedStatuses.get(name) === "overnight",
+  }));
+  const overnight = stateRows.filter((state) => state.overnight).length;
   const scope = selectedLoop === "all" ? "Entire trip" : `Through ${loopName(selectedLoop)}`;
   ui["tracker-scope"].textContent = `${overnight} states with logged overnights · ${scope}`;
+  for (const button of ui["state-filters"].querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.status === stateFilter));
+  }
 
-  const rows = stateRows
-    .filter(({ status }) => stateFilter === "all" || stateFilter === status)
-    .sort((a, b) => statusOrder.indexOf(a.status) - statusOrder.indexOf(b.status)
-      || a.name.localeCompare(b.name));
-  const items = rows.map(({ name, status }) => {
-    const item = element("li", status);
-    const dot = element("span", `legend-dot ${status}`);
-    dot.setAttribute("aria-hidden", "true");
-    item.append(dot, document.createTextNode(name), element("span", "sr-only", ` — ${statusLabels[status]}`));
-    return item;
-  });
+  const items = stateRows
+    .filter(({ visited, overnight }) => stateFilter === "all"
+      || (stateFilter === "visited" && visited)
+      || (stateFilter === "overnight" && overnight)
+      || (stateFilter === "unvisited" && !visited))
+    .sort((a, b) => Number(b.visited) - Number(a.visited) || a.name.localeCompare(b.name))
+    .map(({ name, visited, overnight }) => {
+      const item = element("li", visited ? "visited" : "unvisited");
+      const dot = element("span", "legend-dot");
+      dot.setAttribute("aria-hidden", "true");
+      const details = element("span");
+      const label = visited ? "Visited" : "Not visited";
+      details.append(document.createTextNode(name));
+      details.append(element("small", "state-label", overnight ? `${label} · Overnight logged` : label));
+      item.append(dot, details);
+      return item;
+    });
   ui["state-list"].replaceChildren(...items);
   ui["state-empty"].hidden = items.length > 0;
   ui["state-count"].textContent = `${items.length} states shown`;
 }
 
 function stateStyle(feature) {
-  const status = scopedStatuses?.get(feature.properties.name);
-  const fills = {
-    overnight: "#a4ba9e",
-    stop: "#e4bd9e",
-    planned: "#acc3d1",
+  const visited = visitedStates.has(feature.properties.name);
+  return {
+    color: "#74897e",
+    weight: 1,
+    fillColor: visited ? "#a4ba9e" : "#e9e8db",
+    fillOpacity: visited ? .58 : .28,
   };
-  return { color: "#74897e", weight: 1, fillColor: fills[status] || "#e9e8db", fillOpacity: status ? .58 : .28 };
 }
 
 function addBasemap() {
@@ -231,7 +233,7 @@ function initializeMap() {
   map.on("zoomend", updateMarkerSize);
   updateMarkerSize();
   addBasemap();
-  stateLayer = L.geoJSON(jurisdictions, { style: stateStyle, interactive: false }).addTo(map);
+  L.geoJSON(jurisdictions, { style: stateStyle, interactive: false }).addTo(map);
 
   const resetControl = L.control({ position: "topright" });
   resetControl.onAdd = () => {
@@ -339,7 +341,6 @@ function updateView() {
 
   if (map) {
     map.closePopup();
-    stateLayer.setStyle(stateStyle);
     for (const [loop, layer] of routeLayers) {
       if (selectedLoop === "all" || loop === selectedLoop) layer.addTo(map);
       else layer.remove();
@@ -367,15 +368,14 @@ async function initializeJournal() {
     loops = [...new Set(stops.map(({ loop }) => loop))].sort((a, b) => a - b);
     tripStates = jurisdictions.map(({ properties }) => properties.name).filter((name) => !nonStates.has(name));
     const statuses = getJurisdictionStatuses(stops);
-    const statesWithVisits = tripStates.filter((name) => ["overnight", "stop"].includes(statuses.get(name)));
-    const visitedStateCount = Number.isInteger(trip.visitedStateCount)
-      && trip.visitedStateCount >= 0 && trip.visitedStateCount <= tripStates.length
-      ? trip.visitedStateCount
-      : statesWithVisits.length;
-    ui["total-visited"].textContent = visitedStateCount;
-    ui["tracker-progress"].textContent = `Visited ${visitedStateCount} of ${tripStates.length} states`;
+    const unvisited = Array.isArray(trip.unvisitedStates) ? new Set(trip.unvisitedStates) : null;
+    visitedStates = new Set(tripStates.filter((name) => unvisited
+      ? !unvisited.has(name)
+      : ["overnight", "stop"].includes(statuses.get(name))));
+    ui["total-visited"].textContent = visitedStates.size;
+    ui["tracker-progress"].textContent = `Visited ${visitedStates.size} of ${tripStates.length} states`;
     ui["state-progress"].max = tripStates.length;
-    ui["state-progress"].value = visitedStateCount;
+    ui["state-progress"].value = visitedStates.size;
     ui["total-stops"].textContent = stops.length;
     ui["total-loops"].textContent = loops.length;
     ui.journal.hidden = false;

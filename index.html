@@ -67,6 +67,7 @@
             <div id="map" aria-label="Interactive map of the trip" role="region"></div>
             <div class="map-footer">
               <div class="legend" aria-label="Map legend">
+                <span><i class="legend-dot visited-state"></i> Visited state</span>
                 <span><i class="legend-dot overnight"></i> Overnight</span>
                 <span><i class="legend-dot stop"></i> Other stop</span>
                 <span id="planned-key" hidden><i class="legend-dot planned"></i> Unconfirmed</span>
@@ -94,7 +95,7 @@
       <p class="eyebrow"><span aria-hidden="true"></span> The goal</p>
       <div class="section-heading">
         <h2 id="states-title">A night in every state</h2>
-        <p>The state list shows the stops and overnight stays recorded in the itinerary.</p>
+        <p>Visits reflect the full trip. Overnight labels follow the selected itinerary section.</p>
       </div>
       <div class="tracker">
         <div class="tracker-top">
@@ -104,10 +105,9 @@
           </div>
           <div id="state-filters" class="state-filters" role="group" aria-label="Filter states">
             <button type="button" data-status="all" aria-pressed="true">All states</button>
-            <button type="button" data-status="overnight" aria-pressed="false">Stayed overnight</button>
-            <button type="button" data-status="stop" aria-pressed="false">Other stops</button>
-            <button type="button" data-status="planned" aria-pressed="false" hidden>Unconfirmed</button>
-            <button type="button" data-status="unlogged" aria-pressed="false">No stops logged</button>
+            <button type="button" data-status="visited" aria-pressed="false">Visited</button>
+            <button type="button" data-status="overnight" aria-pressed="false">Overnight logged</button>
+            <button type="button" data-status="unvisited" aria-pressed="false">Not visited</button>
           </div>
         </div>
         <progress id="state-progress" max="50" value="0" aria-label="States visited"></progress>

@@ -11,12 +11,12 @@ The key is visible in the JavaScript and tile requests, so use a browser key wit
 ## Updating the itinerary
 
 - `trip.yml` is a GeoJSON FeatureCollection written in YAML. The optional `loops` section gives each numbered loop a display name, summary and optional `dates` label. Set `connect: false` for a group of separate outings to hide the lines between those stops.
-- Set `visitedStateCount` to the confirmed trip-wide count. The state list and its overnight subtotal come from the individual stops in the log.
+- Set `unvisitedStates` to the full state names omitted from the confirmed trip-wide visits. Without this field, visits come from confirmed stops in the itinerary. Overnight labels and counts always come from the stop records.
 - Keep features in travel order within each loop. Each stop needs a `name`, a positive integer `loop`, and a `geometry` beside `properties`. A point stores coordinates as longitude, then latitude. Use `geometry: null` when the export gives no reliable location. The stop will still appear in the itinerary.
 - Set `overnight: true` for a recorded overnight stay. Ordinary stops contribute to the map and itinerary. Set `future: true` for a planned or unconfirmed stop to exclude it from the overnight count.
 - Use the optional `state` field with a full state name if a coordinate near a boundary is classified incorrectly. Add an optional ISO `date` and `note` for display in the itinerary and map popup. For town-level pins, set `approximate: true` and `locality` to the town name.
 - Route lines connect successive mapped stops on the driving itinerary. Mark a side trip with `offRoute: true` to show its pin without connecting the route through it.
-- The map shows the selected loop's stops. State colors and progress include all stops through that loop. Washington, D.C., and Puerto Rico can have map stops without affecting the 50-state tally.
+- The map shows the selected loop's stops. State colors and visit progress reflect the full trip. Overnight labels include all records through the selected loop. Washington, D.C., and Puerto Rico can have map stops without affecting the 50-state tally.
 
 Location data includes coordinates adapted from the [GeoNames US gazetteer](https://www.geonames.org/export/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and park coordinates from the [National Park Service](https://www.nps.gov/subjects/digital/nps-data-api.htm).
 

@@ -1,5 +1,5 @@
 type: FeatureCollection
-visitedStateCount: 48
+unvisitedStates: [Alaska, Hawaii]
 loops:
   1:
     name: Great Lakes

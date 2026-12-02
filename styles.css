@@ -67,6 +67,7 @@ h1 em { color: var(--green); font-style: normal; }
 .legend { display: flex; flex-wrap: wrap; gap: 13px; font-size: .76rem; font-weight: 600; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
 .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+.legend-dot.visited-state { border-radius: 2px; background: #a4ba9e; }
 .legend-dot.stop { border: 2px solid var(--rust); background: #fffaf0; }
 .legend-dot.planned { border: 2px solid #55758b; background: transparent; }
 .map-pin { display: grid !important; place-items: center; border: 2px solid #fffdf4; border-radius: 50%; box-shadow: 0 1px 5px #23362e66; color: #fff; background: var(--green); font: 700 .68rem/1 var(--sans); }
@@ -106,11 +107,10 @@ progress::-webkit-progress-value { background: var(--green); border-radius: 6px;
 progress::-moz-progress-bar { background: var(--green); border-radius: 6px; }
 .state-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 137px), 1fr)); list-style: none; gap: 7px; margin: 0; padding: 0; }
 .state-list li { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: .77rem; }
-.state-list li.overnight { color: #254a39; background: var(--light-green); border-color: #ccd9c7; }
-.state-list li.stop { color: #773b2a; background: #f7eade; border-color: #e6d4c5; }
-.state-list li.planned { color: #304e62; background: #eaf0f2; border-color: #ccdbe2; }
+.state-list li.visited { color: #254a39; background: var(--light-green); border-color: #ccd9c7; }
+.state-label { display: block; font-size: .68rem; }
 .state-list .legend-dot { flex: 0 0 7px; width: 7px; height: 7px; }
-.state-list .unlogged .legend-dot { background: #9e9d8c; }
+.state-list .unvisited .legend-dot { background: #9e9d8c; }
 .empty { padding: 14px 17px; color: var(--muted); font-size: .84rem; }
 .site-footer { margin-top: 62px; border-top: 1px solid var(--line); color: var(--muted); }
 .credits, .credits a, .site-footer a:last-child { font-size: .76rem; }
