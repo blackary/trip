@@ -1,534 +1,2417 @@
----
 type: FeatureCollection
 loops:
   1:
     name: Great Lakes
-    summary: From Indiana through Michigan, Wisconsin, Minnesota, Iowa, and Illinois.
+    summary: The maiden voyage through the Great Lakes and Upper Midwest.
+    dates: May 16–28, 2025
   2:
     name: Appalachia
-    summary: From Ohio to New River Gorge, the Smokies, Nashville, and Mammoth Cave.
+    summary: New River Gorge, the Smokies, Nashville, and Mammoth Cave.
+    dates: Jun 14–26, 2025
   3:
     name: Northeast
-    summary: Niagara, the mountains of New England, the Maine coast, and down to Washington, D.C.
+    summary: Niagara, New England, Acadia, New York City, and Washington, D.C.
+    dates: Jun 30–Aug 7, 2025
   4:
     name: Northwest
-    summary: Yellowstone and the Olympic Peninsula. The full route is still being filled in.
+    summary: The Dakotas, Yellowstone, the Pacific Northwest, and the return through Colorado.
+    dates: Aug 14–Oct 9, 2025
   5:
-    name: Southeast
-    summary: Williamsburg and the Orlando area, from separate outings.
+    name: Pennsylvania & Virginia
+    summary: The shorter October itinerary through Pennsylvania, New York, and Williamsburg.
+    dates: Oct 16–Nov 3, 2025
+    connect: false
+  6:
+    name: Mid-Atlantic
+    summary: An overlapping itinerary through Pennsylvania, Williamsburg, and the Outer Banks.
+    dates: Oct 17–Nov 16, 2025
+  7:
+    name: Southwest
+    summary: Through the South and Plains to the Colorado Plateau, California deserts, and Texas.
+    dates: Nov 14–Dec 19, 2025
+  8:
+    name: Southeast & Florida
+    summary: The Gulf Coast, South Florida and the Keys, then Savannah and Charleston.
+    dates: Jan 14–Feb 26, 2026
+  9:
+    name: Bozeman
+    summary: A standalone pin in the export, with no travel date.
     connect: false
 features:
 - type: Feature
   properties:
-    name: West Lafayette, Indiana, United States
+    name: West Lafayette
     loop: 1
-    future: false
+    state: Indiana
+    date: '2025-05-16'
   geometry:
     type: Point
-    coordinates:
-    - -86.950236
-    - 40.44845
+    coordinates: [-86.90807, 40.42587]
 - type: Feature
   properties:
     name: Happy Hens Farm
     loop: 1
-    future: false
+    state: Michigan
+    date: '2025-05-16'
   geometry:
     type: Point
-    coordinates:
-    - -86.126433
-    - 42.681438
+    coordinates: [-86.126433, 42.681438]
 - type: Feature
   properties:
     name: Mackinaw Mill Creek Campground
-    overnight: true
     loop: 1
-    future: false
+    state: Michigan
+    date: '2025-05-17'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-    - -84.685631
-    - 45.750717
+    coordinates: [-84.685631, 45.750717]
 - type: Feature
   properties:
     name: Big Bay State Park
-    state: Wisconsin
-    overnight: true
     loop: 1
-    future: false
+    state: Wisconsin
+    date: '2025-05-19'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-    - -90.6739109
-    - 46.7951436
+    coordinates: [-90.673911, 46.795144]
 - type: Feature
   properties:
-    name: Bayfield, Wisconsin, United States
+    name: Apostle Islands National Lakeshore
     loop: 1
+    state: Wisconsin
+    date: '2025-05-19'
+    offRoute: true
   geometry:
     type: Point
-    coordinates:
-    - -90.82843975047251
-    - 46.81364993554658
+    coordinates: [-90.660457, 46.962405]
 - type: Feature
   properties:
     name: Rocky Top Acres
     loop: 1
-    future: false
+    state: Minnesota
+    date: '2025-05-22'
   geometry:
     type: Point
-    coordinates:
-    - -92.397067
-    - 43.804426
+    coordinates: [-92.397067, 43.804426]
+- type: Feature
+  properties:
+    name: Rochester
+    loop: 1
+    state: Minnesota
+    date: '2025-05-22'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-92.47657, 44.03052]
 - type: Feature
   properties:
     name: Maquoketa Caves State Park
     loop: 1
+    state: Iowa
+    date: '2025-05-26'
   geometry:
     type: Point
-    coordinates:
-    - -90.7709763
-    - 42.1198409
+    coordinates: [-90.770976, 42.119841]
 - type: Feature
   properties:
     name: Walmart Supercenter
     loop: 1
+    state: Iowa
+    date: '2025-05-26'
   geometry:
     type: Point
-    coordinates:
-    - -90.66444
-    - 42.0484
+    coordinates: [-90.66444, 42.0484]
 - type: Feature
   properties:
     name: Cracker Barrel Old Country Store
     loop: 1
-    future: false
+    state: Illinois
+    date: '2025-05-27'
   geometry:
     type: Point
-    coordinates:
-    - -88.83673
-    - 41.38086
+    coordinates: [-88.83673, 41.38086]
 - type: Feature
   properties:
-    name: Wheaton, Illinois, United States
+    name: Wheaton
     loop: 1
+    state: Illinois
+    date: '2025-05-28'
+    future: true
   geometry:
     type: Point
-    coordinates:
-    - -88.1083
-    - 41.8561
+    coordinates: [-88.10701, 41.86614]
 - type: Feature
   properties:
-    name: West Lafayette, Indiana, United States
+    name: West Lafayette
     loop: 1
-    future: false
+    state: Indiana
+    date: '2025-05-28'
   geometry:
     type: Point
-    coordinates:
-    - -86.9125
-    - 40.4419444
+    coordinates: [-86.90807, 40.42587]
 - type: Feature
   properties:
-    name: West Lafayette, Indiana, United States
+    name: West Lafayette
     loop: 2
-    future: false
+    state: Indiana
+    date: '2025-06-14'
   geometry:
     type: Point
-    coordinates:
-      - -86.950236
-      - 40.44845
+    coordinates: [-86.90807, 40.42587]
 - type: Feature
   properties:
     name: The Grazing Ground Dayton
     loop: 2
-    future: false
+    state: Ohio
+    date: '2025-06-14'
   geometry:
     type: Point
-    coordinates:
-      - -84.215106
-      - 39.83833
+    coordinates: [-84.215106, 39.83833]
+- type: Feature
+  properties:
+    name: Dayton area visit
+    loop: 2
+    state: Ohio
+    date: '2025-06-14'
+    offRoute: true
+    approximate: true
+    locality: Dayton
+  geometry:
+    type: Point
+    coordinates: [-84.19161, 39.75895]
 - type: Feature
   properties:
     name: River Expeditions Cabins & Camping
-    overnight: true
     loop: 2
-    future: false
+    state: West Virginia
+    date: '2025-06-15'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -81.119682
-      - 38.009785
+    coordinates: [-81.119682, 38.009785]
+- type: Feature
+  properties:
+    name: New River Gorge National Park
+    loop: 2
+    state: West Virginia
+    date: '2025-06-16'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-80.99956, 37.868786]
 - type: Feature
   properties:
     name: Cades Cove Campground
-    overnight: true
     loop: 2
-    future: false
+    state: Tennessee
+    date: '2025-06-17'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -83.7713099
-      - 35.6038916
+    coordinates: [-83.77131, 35.603892]
+- type: Feature
+  properties:
+    name: Great Smoky Mountains National Park
+    loop: 2
+    state: Tennessee
+    date: '2025-06-17'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-83.508183, 35.601164]
 - type: Feature
   properties:
     name: Nashville KOA Resort
-    overnight: true
     loop: 2
-    future: false
+    state: Tennessee
+    date: '2025-06-19'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -86.707634
-      - 36.233875
+    coordinates: [-86.707634, 36.233875]
+- type: Feature
+  properties:
+    name: Nashville event
+    loop: 2
+    state: Tennessee
+    date: '2025-06-21'
+    offRoute: true
+    approximate: true
+    locality: Nashville
+  geometry:
+    type: Point
+    coordinates: [-86.78444, 36.16589]
 - type: Feature
   properties:
     name: Mammoth Cave Horse Camp
-    overnight: true
     loop: 2
-    future: false
+    state: Kentucky
+    date: '2025-06-23'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -86.1912391
-      - 37.2468839
+    coordinates: [-86.191239, 37.246884]
 - type: Feature
   properties:
-    name: Cracker Barrel
+    name: Mammoth Cave National Park
     loop: 2
-    future: false
+    state: Kentucky
+    date: '2025-06-23'
+    offRoute: true
   geometry:
     type: Point
-    coordinates:
-      - -84.539362
-      - 38.22066
+    coordinates: [-86.130902, 37.197605]
 - type: Feature
   properties:
     name: Ark Encounter
     loop: 2
-    future: false
+    state: Kentucky
+    date: '2025-06-25'
   geometry:
     type: Point
-    coordinates:
-      - -84.5809303
-      - 38.6279108
+    coordinates: [-84.58093, 38.627911]
 - type: Feature
   properties:
-    name: West Lafayette, Indiana, United States
+    name: Cracker Barrel
     loop: 2
-    future: false
+    state: Kentucky
+    date: '2025-06-25'
   geometry:
     type: Point
-    coordinates:
-      - -86.9125
-      - 40.4419444
+    coordinates: [-84.539362, 38.22066]
 - type: Feature
   properties:
-    name: West Lafayette, Indiana, United States
-    loop: 3
-    future: false
+    name: West Lafayette
+    loop: 2
+    state: Indiana
+    date: '2025-06-26'
   geometry:
     type: Point
-    coordinates:
-      - -86.950236
-      - 40.44845
+    coordinates: [-86.90807, 40.42587]
 - type: Feature
   properties:
-    name: Towpath Service Plaza
+    name: West Lafayette
     loop: 3
-    future: false
+    state: Indiana
+    date: '2025-06-30'
   geometry:
     type: Point
-    coordinates:
-      - -81.67624
-      - 41.2922
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: Towpath Service Plaza (OH Turnpike EB)
+    loop: 3
+    state: Ohio
+    date: '2025-06-30'
+  geometry:
+    type: Point
+    coordinates: [-81.67624, 41.2922]
 - type: Feature
   properties:
     name: Cuyahoga Valley National Park
     loop: 3
-    future: false
+    state: Ohio
+    date: '2025-07-01'
+    offRoute: true
   geometry:
     type: Point
-    coordinates:
-      - -81.571167
-      - 41.260939
+    coordinates: [-81.571167, 41.260939]
 - type: Feature
   properties:
     name: HTR Niagara
-    overnight: true
     loop: 3
-    future: false
+    state: New York
+    date: '2025-07-01'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -78.991598
-      - 43.0249504
+    coordinates: [-78.991598, 43.02495]
 - type: Feature
   properties:
-    name: Lisbon, New York, United States
+    name: Niagara Falls
     loop: 3
-    future: false
+    state: New York
+    date: '2025-07-02'
+    offRoute: true
   geometry:
     type: Point
-    coordinates:
-      - -75.3211111
-      - 44.7272222
+    coordinates: [-79.05671, 43.0945]
+- type: Feature
+  properties:
+    name: New York
+    loop: 3
+    state: New York
+    date: '2025-07-02'
+    offRoute: true
+  geometry: null
+- type: Feature
+  properties:
+    name: Syracuse
+    loop: 3
+    state: New York
+    date: '2025-07-03'
+  geometry:
+    type: Point
+    coordinates: [-76.14742, 43.04812]
+- type: Feature
+  properties:
+    name: Lisbon
+    loop: 3
+    state: New York
+    date: '2025-07-03'
+  geometry:
+    type: Point
+    coordinates: [-75.32105, 44.72728]
 - type: Feature
   properties:
     name: Sheep Shop
     loop: 3
-    future: false
+    state: Vermont
+    date: '2025-07-08'
   geometry:
     type: Point
-    coordinates:
-      - -72.41488
-      - 44.41602
+    coordinates: [-72.41488, 44.41602]
 - type: Feature
   properties:
     name: Goodrich's Maple Farm
     loop: 3
-    future: false
+    state: Vermont
+    date: '2025-07-09'
   geometry:
     type: Point
-    coordinates:
-      - -72.2580457
-      - 44.3792232
+    coordinates: [-72.258046, 44.379223]
 - type: Feature
   properties:
-    name: The Mount Washington Cog Railway
+    name: Mount Washington Cog Railway
     loop: 3
-    future: false
+    state: New Hampshire
+    date: '2025-07-10'
+    offRoute: true
+    future: true
   geometry:
     type: Point
-    coordinates:
-      - -71.4411111
-      - 44.2580556
+    coordinates: [-71.441111, 44.258056]
+- type: Feature
+  properties:
+    name: Boulder Loop Trailhead
+    loop: 3
+    state: New Hampshire
+    date: '2025-07-10'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-71.2382, 44.0066]
+- type: Feature
+  properties:
+    name: Walmart Supercenter
+    loop: 3
+    state: New Hampshire
+    date: '2025-07-10'
+    approximate: true
+    locality: North Conway
+  geometry:
+    type: Point
+    coordinates: [-71.1284, 44.05368]
+- type: Feature
+  properties:
+    name: L.L.Bean Flagship Store
+    loop: 3
+    state: Maine
+    date: '2025-07-11'
+    approximate: true
+    locality: Freeport
+  geometry:
+    type: Point
+    coordinates: [-70.10311, 43.85702]
 - type: Feature
   properties:
     name: Schoodic Woods Campground
-    overnight: true
     loop: 3
-    future: false
+    state: Maine
+    date: '2025-07-11'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -68.0665938
-      - 44.380063
+    coordinates: [-68.066594, 44.380063]
+- type: Feature
+  properties:
+    name: Acadia National Park
+    loop: 3
+    state: Maine
+    date: '2025-07-11'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-68.247501, 44.409286]
 - type: Feature
   properties:
     name: Seawall Campground
-    state: Maine
-    overnight: true
     loop: 3
-    future: false
+    state: Maine
+    date: '2025-07-14'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -68.305992
-      - 44.242233
+    coordinates: [-68.305992, 44.242233]
 - type: Feature
   properties:
     name: Harold Parker State Forest
-    overnight: true
     loop: 3
-    future: false
+    state: Massachusetts
+    date: '2025-07-15'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -71.07673
-      - 42.616753
+    coordinates: [-71.07673, 42.616753]
+- type: Feature
+  properties:
+    name: Boston
+    loop: 3
+    state: Massachusetts
+    date: '2025-07-15'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-71.05977, 42.35843]
 - type: Feature
   properties:
     name: Plimoth Plantation
     loop: 3
-    future: false
+    state: Massachusetts
+    date: '2025-07-19'
   geometry:
     type: Point
-    coordinates:
-      - -70.625332
-      - 41.938166
+    coordinates: [-70.625332, 41.938166]
 - type: Feature
   properties:
-    name: Harvest Hosts Stay
-    state: Rhode Island
-    overnight: true
+    name: Plymouth church stop
     loop: 3
-    future: false
+    state: Massachusetts
+    date: '2025-07-20'
+    future: true
+    approximate: true
+    locality: Plymouth
   geometry:
     type: Point
-    coordinates:
-      - -71.2913889
-      - 41.5455556
+    coordinates: [-70.66726, 41.95844]
+- type: Feature
+  properties:
+    name: Harvest Hosts stay, Middletown
+    loop: 3
+    state: Rhode Island
+    date: '2025-07-20'
+    overnight: true
+    approximate: true
+    locality: Middletown
+  geometry:
+    type: Point
+    coordinates: [-71.29144, 41.54566]
 - type: Feature
   properties:
     name: Marble House
-    state: Rhode Island
     loop: 3
-    future: false
+    state: Rhode Island
+    date: '2025-07-21'
   geometry:
     type: Point
-    coordinates:
-      - -71.3059046
-      - 41.4621542
+    coordinates: [-71.305905, 41.462154]
+- type: Feature
+  properties:
+    name: Rhode Island
+    loop: 3
+    state: Rhode Island
+    date: '2025-07-21'
+    offRoute: true
+  geometry: null
 - type: Feature
   properties:
     name: Cabela's
     loop: 3
-    future: false
+    state: Connecticut
+    date: '2025-07-21'
   geometry:
     type: Point
-    coordinates:
-      - -72.6233
-      - 41.7553
+    coordinates: [-72.6233, 41.7553]
 - type: Feature
   properties:
     name: Mark Twain House & Museum
     loop: 3
-    future: false
+    state: Connecticut
+    date: '2025-07-22'
   geometry:
     type: Point
-    coordinates:
-      - -72.70138
-      - 41.76714
+    coordinates: [-72.70138, 41.76714]
 - type: Feature
   properties:
     name: Stowe Center for Literary Activism
     loop: 3
-    future: false
+    state: Connecticut
+    date: '2025-07-22'
   geometry:
     type: Point
-    coordinates:
-      - -72.7001745
-      - 41.7664072
+    coordinates: [-72.700175, 41.766407]
 - type: Feature
   properties:
     name: Sam's Club
     loop: 3
-    future: false
+    state: Connecticut
+    date: '2025-07-22'
   geometry:
     type: Point
-    coordinates:
-      - -72.731303
-      - 41.652665
+    coordinates: [-72.731303, 41.652665]
 - type: Feature
   properties:
-    name: Rye's Playland
+    name: Rye Playland
     loop: 3
-    future: false
+    state: New York
+    date: '2025-07-23'
   geometry:
     type: Point
-    coordinates:
-      - -73.675197
-      - 40.965154
+    coordinates: [-73.675197, 40.965154]
 - type: Feature
   properties:
     name: Liberty Harbor RV Park
-    overnight: true
     loop: 3
-    future: false
+    state: New Jersey
+    date: '2025-07-23'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -74.0439
-      - 40.712051
+    coordinates: [-74.0439, 40.712051]
 - type: Feature
   properties:
-    name: Princeton, New Jersey, United States
+    name: Statue of Liberty
     loop: 3
-    future: false
+    state: New York
+    date: '2025-07-24'
+    offRoute: true
   geometry:
     type: Point
-    coordinates:
-      - -74.6569444
-      - 40.3522222
+    coordinates: [-74.0445, 40.6892]
+- type: Feature
+  properties:
+    name: 9/11 Memorial and Museum
+    loop: 3
+    state: New York
+    date: '2025-07-24'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-74.0134, 40.7116]
+- type: Feature
+  properties:
+    name: Princeton
+    loop: 3
+    state: New Jersey
+    date: '2025-07-24'
+  geometry:
+    type: Point
+    coordinates: [-74.656944, 40.352222]
+- type: Feature
+  properties:
+    name: Valley Forge National Historical Park
+    loop: 3
+    state: Pennsylvania
+    date: '2025-07-25'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-75.445819, 40.10055]
+- type: Feature
+  properties:
+    name: Walmart Supercenter
+    loop: 3
+    state: Pennsylvania
+    date: '2025-07-25'
+    approximate: true
+    locality: King of Prussia
+  geometry:
+    type: Point
+    coordinates: [-75.39602, 40.08927]
+- type: Feature
+  properties:
+    name: Philadelphia
+    loop: 3
+    state: Pennsylvania
+    date: '2025-07-26'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-75.16362, 39.95238]
 - type: Feature
   properties:
     name: The Farmers Market
     loop: 3
-    future: false
-  geometry:
-    type: Point
-    coordinates:
-      - -75.2126697
-      - 39.8095247
-- type: Feature
-  properties:
-    name: Harvest Hosts Stay
+    state: New Jersey
+    date: '2025-07-26'
     overnight: true
-    loop: 3
-    future: false
   geometry:
     type: Point
-    coordinates:
-      - -75.4291667
-      - 38.9125
+    coordinates: [-75.21267, 39.809525]
 - type: Feature
   properties:
-    name: Washington, D.C., United States
+    name: Harvest Hosts request, Milford
     loop: 3
-    future: false
+    state: Delaware
+    date: '2025-07-29'
+    future: true
+    approximate: true
+    locality: Milford
   geometry:
     type: Point
-    coordinates:
-      - -77.0366667
-      - 38.895
+    coordinates: [-75.42797, 38.91261]
+- type: Feature
+  properties:
+    name: Fort McHenry National Monument and Historic Shrine
+    loop: 3
+    state: Maryland
+    date: '2025-07-29'
+  geometry:
+    type: Point
+    coordinates: [-76.580442, 39.263953]
+- type: Feature
+  properties:
+    name: Washington
+    loop: 3
+    state: District of Columbia
+    date: '2025-07-30'
+  geometry:
+    type: Point
+    coordinates: [-77.036667, 38.895]
 - type: Feature
   properties:
     name: Lake Fairfax Park Campground
-    overnight: true
     loop: 3
-    future: false
+    state: Virginia
+    date: '2025-07-30'
+    overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -77.31794
-      - 38.96317
+    coordinates: [-77.31794, 38.96317]
 - type: Feature
   properties:
-    name: West Lafayette, Indiana, United States
+    name: Gettysburg
     loop: 3
-    future: false
+    state: Pennsylvania
+    date: '2025-08-07'
+    offRoute: true
   geometry:
     type: Point
-    coordinates:
-      - -86.9125
-      - 40.4419444
+    coordinates: [-77.2311, 39.83093]
+- type: Feature
+  properties:
+    name: Beaver Falls
+    loop: 3
+    state: Pennsylvania
+    date: '2025-08-07'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-80.31923, 40.75201]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 3
+    state: Indiana
+    date: '2025-08-07'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 4
+    state: Indiana
+    date: '2025-08-14'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: Maquoketa Caves State Park
+    loop: 4
+    state: Iowa
+    date: '2025-08-14'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-90.78069, 42.11752]
+- type: Feature
+  properties:
+    name: Iowa Grape Vines Winery
+    loop: 4
+    state: Iowa
+    date: '2025-08-14'
+    overnight: true
+    approximate: true
+    locality: Maquoketa
+  geometry:
+    type: Point
+    coordinates: [-90.66569, 42.06891]
+- type: Feature
+  properties:
+    name: Ingalls Homestead
+    loop: 4
+    state: South Dakota
+    date: '2025-08-15'
+    approximate: true
+    locality: De Smet
+  geometry:
+    type: Point
+    coordinates: [-97.55035, 44.38747]
+- type: Feature
+  properties:
+    name: Fluffy Fields Vineyard and Winery
+    loop: 4
+    state: North Dakota
+    date: '2025-08-17'
+    approximate: true
+    locality: Dickinson
+  geometry:
+    type: Point
+    coordinates: [-102.78962, 46.87918]
+- type: Feature
+  properties:
+    name: Theodore Roosevelt National Park
+    loop: 4
+    state: North Dakota
+    date: '2025-08-17'
+  geometry:
+    type: Point
+    coordinates: [-103.430008, 47.177773]
+- type: Feature
+  properties:
+    name: South Grand Stage Station Roadside Park
+    loop: 4
+    state: South Dakota
+    date: '2025-08-18'
+    approximate: true
+    locality: Buffalo
+  geometry:
+    type: Point
+    coordinates: [-103.546, 45.584]
+- type: Feature
+  properties:
+    name: Mount Rushmore National Memorial
+    loop: 4
+    state: South Dakota
+    date: '2025-08-19'
+  geometry:
+    type: Point
+    coordinates: [-103.452519, 43.88037]
+- type: Feature
+  properties:
+    name: Cedar Pass Campground
+    loop: 4
+    state: South Dakota
+    date: '2025-08-19'
+    overnight: true
+  geometry:
+    type: Point
+    coordinates: [-101.950161, 43.744154]
+- type: Feature
+  properties:
+    name: Badlands National Park
+    loop: 4
+    state: South Dakota
+    date: '2025-08-19'
+  geometry:
+    type: Point
+    coordinates: [-102.482942, 43.685848]
+- type: Feature
+  properties:
+    name: Devils Tower National Monument
+    loop: 4
+    state: Wyoming
+    date: '2025-08-22'
+  geometry:
+    type: Point
+    coordinates: [-104.715634, 44.590647]
+- type: Feature
+  properties:
+    name: Keyhole State Park Campground
+    loop: 4
+    state: Wyoming
+    date: '2025-08-22'
+    overnight: true
+    approximate: true
+    locality: Moorcroft
+  geometry:
+    type: Point
+    coordinates: [-104.95025, 44.26331]
+- type: Feature
+  properties:
+    name: I-90 turnout near Rozet
+    loop: 4
+    state: Wyoming
+    date: '2025-08-22'
+    approximate: true
+    locality: Rozet
+  geometry:
+    type: Point
+    coordinates: [-105.2061, 44.27804]
+- type: Feature
+  properties:
+    name: Thermopolis Golf Course
+    loop: 4
+    state: Wyoming
+    date: '2025-08-23'
+    approximate: true
+    locality: Thermopolis
+  geometry:
+    type: Point
+    coordinates: [-108.21204, 43.64607]
+- type: Feature
+  properties:
+    name: Grand Teton National Park
+    loop: 4
+    state: Wyoming
+    date: '2025-08-24'
+  geometry:
+    type: Point
+    coordinates: [-110.705467, 43.818536]
+- type: Feature
+  properties:
+    name: Gros Ventre Campground
+    loop: 4
+    state: Wyoming
+    date: '2025-08-24'
+    overnight: true
+  geometry:
+    type: Point
+    coordinates: [-110.665884, 43.615908]
 - type: Feature
   properties:
     name: Yellowstone National Park
     loop: 4
-    future: false
-    note: We visited Old Faithful, Grand Prismatic Spring, Fairy Falls, Porcelain Basin, Lamar Valley, and the Grand Canyon of the Yellowstone.
+    state: Wyoming
+    date: '2025-08-27'
+    offRoute: true
+    note: We visited Old Faithful, Grand Prismatic Spring, Fairy Falls, Porcelain Basin, Lamar Valley, and the Grand
+      Canyon of the Yellowstone.
   geometry:
     type: Point
-    coordinates:
-      - -110.828630
-      - 44.459670
+    coordinates: [-110.82863, 44.45967]
+- type: Feature
+  properties:
+    name: Yellowstone Hot Springs Resort
+    loop: 4
+    state: Montana
+    date: '2025-08-27'
+    overnight: true
+    approximate: true
+    locality: Gardiner
+  geometry:
+    type: Point
+    coordinates: [-110.70577, 45.03188]
+- type: Feature
+  properties:
+    name: Bearmouth westbound rest area
+    loop: 4
+    state: Montana
+    date: '2025-08-31'
+    approximate: true
+    locality: Drummond
+  geometry:
+    type: Point
+    coordinates: [-113.14729, 46.66743]
+- type: Feature
+  properties:
+    name: Glacier National Park
+    loop: 4
+    state: Montana
+    date: '2025-09-01'
+  geometry:
+    type: Point
+    coordinates: [-113.800931, 48.684147]
+- type: Feature
+  properties:
+    name: Lost Johnny Point Campground
+    loop: 4
+    state: Montana
+    date: '2025-09-01'
+    overnight: true
+  geometry:
+    type: Point
+    coordinates: [-113.96373, 48.31024]
+- type: Feature
+  properties:
+    name: Walmart
+    loop: 4
+    state: Montana
+    date: '2025-09-02'
+    approximate: true
+    locality: Polson
+  geometry:
+    type: Point
+    coordinates: [-114.16317, 47.69355]
+- type: Feature
+  properties:
+    name: Coeur d'Alene
+    loop: 4
+    state: Idaho
+    date: '2025-09-05'
+    offRoute: true
+    future: true
+  geometry:
+    type: Point
+    coordinates: [-116.78047, 47.67768]
+- type: Feature
+  properties:
+    name: Cracker Barrel
+    loop: 4
+    state: Idaho
+    date: '2025-09-05'
+    offRoute: true
+    future: true
+    approximate: true
+    locality: Coeur d'Alene
+  geometry:
+    type: Point
+    coordinates: [-116.78047, 47.67768]
+- type: Feature
+  properties:
+    name: Winthrop KOA
+    loop: 4
+    state: Washington
+    date: '2025-09-06'
+    offRoute: true
+    future: true
+    approximate: true
+    locality: Winthrop
+  geometry:
+    type: Point
+    coordinates: [-120.1862, 48.47792]
+- type: Feature
+  properties:
+    name: Sol Duc Hot Springs
+    loop: 4
+    state: Washington
+    date: '2025-09-08'
+    offRoute: true
+    future: true
+  geometry:
+    type: Point
+    coordinates: [-123.86242, 47.97009]
+- type: Feature
+  properties:
+    name: North Cascades National Park
+    loop: 4
+    state: Washington
+    date: '2025-09-09'
+  geometry:
+    type: Point
+    coordinates: [-121.206942, 48.711718]
 - type: Feature
   properties:
     name: Olympic National Park
     loop: 4
+    state: Washington
+    date: '2025-09-10'
+    offRoute: true
     note: We visited the Queets and Quinault area on the park's southwest side.
   geometry:
     type: Point
-    coordinates:
-      - -123.820854
-      - 47.504959
+    coordinates: [-123.820854, 47.504959]
 - type: Feature
   properties:
-    name: Williamsburg
-    loop: 5
+    name: Hipcamp stay, Forks area
+    loop: 4
+    state: Washington
+    date: '2025-09-10'
+    overnight: true
+    approximate: true
+    locality: Forks
   geometry:
     type: Point
-    coordinates:
-      - -76.707457
-      - 37.270702
+    coordinates: [-124.38549, 47.95036]
 - type: Feature
   properties:
-    name: Orlando area
-    loop: 5
+    name: Mount Rainier National Park
+    loop: 4
+    state: Washington
+    date: '2025-09-12'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-121.704388, 46.860754]
+- type: Feature
+  properties:
+    name: Hipcamp stay, Packwood area
+    loop: 4
+    state: Washington
+    date: '2025-09-12'
+    overnight: true
+    approximate: true
+    locality: Packwood
+  geometry:
+    type: Point
+    coordinates: [-121.67064, 46.6065]
+- type: Feature
+  properties:
+    name: Mount St. Helens Visitor Center
+    loop: 4
+    state: Washington
+    date: '2025-09-13'
+    approximate: true
+    locality: Castle Rock
+  geometry:
+    type: Point
+    coordinates: [-122.90761, 46.27511]
+- type: Feature
+  properties:
+    name: South Beach
+    loop: 4
+    state: Oregon
+    date: '2025-09-13'
+    offRoute: true
+    approximate: true
+    locality: Newport
+  geometry:
+    type: Point
+    coordinates: [-124.05345, 44.63678]
+- type: Feature
+  properties:
+    name: Harvest Hosts request, Monmouth area
+    loop: 4
+    state: Oregon
+    date: '2025-09-13'
+    future: true
+    approximate: true
+    locality: Monmouth
+  geometry:
+    type: Point
+    coordinates: [-123.23399, 44.84845]
+- type: Feature
+  properties:
+    name: Crater Lake National Park
+    loop: 4
+    state: Oregon
+    date: '2025-09-14'
+  geometry:
+    type: Point
+    coordinates: [-122.133841, 42.940659]
+- type: Feature
+  properties:
+    name: Lemolo Lake / Crater Lake North KOA
+    loop: 4
+    state: Oregon
+    date: '2025-09-14'
     overnight: true
   geometry:
     type: Point
-    coordinates:
-      - -81.526272
-      - 28.379189
+    coordinates: [-122.197202, 43.319521]
+- type: Feature
+  properties:
+    name: Redwood National And State Parks
+    loop: 4
+    state: California
+    date: '2025-09-16'
+  geometry:
+    type: Point
+    coordinates: [-124.031813, 41.372373]
+- type: Feature
+  properties:
+    name: Chinook RV Park
+    loop: 4
+    state: California
+    date: '2025-09-16'
+    overnight: true
+    approximate: true
+    locality: Klamath
+  geometry:
+    type: Point
+    coordinates: [-124.03841, 41.52651]
+- type: Feature
+  properties:
+    name: Battery Spencer, Golden Gate Bridge overlook
+    loop: 4
+    state: California
+    date: '2025-09-18'
+  geometry:
+    type: Point
+    coordinates: [-122.4835, 37.8285]
+- type: Feature
+  properties:
+    name: Homestead Valley
+    loop: 4
+    state: California
+    date: '2025-09-18'
+    future: true
+  geometry:
+    type: Point
+    coordinates: [-122.553, 37.887]
+- type: Feature
+  properties:
+    name: San Francisco
+    loop: 4
+    state: California
+    date: '2025-09-18'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-122.41942, 37.77493]
+- type: Feature
+  properties:
+    name: Trailer Villa RV Park
+    loop: 4
+    state: California
+    date: '2025-09-18'
+    offRoute: true
+    future: true
+    approximate: true
+    locality: Redwood City
+  geometry:
+    type: Point
+    coordinates: [-122.23635, 37.48522]
+- type: Feature
+  properties:
+    name: Monterey Bay Aquarium
+    loop: 4
+    state: California
+    date: '2025-09-18'
+  geometry:
+    type: Point
+    coordinates: [-121.90134, 36.61829]
+- type: Feature
+  properties:
+    name: Yosemite National Park
+    loop: 4
+    state: California
+    date: '2025-09-25'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-119.557187, 37.848833]
+- type: Feature
+  properties:
+    name: Yosemite RV Resort
+    loop: 4
+    state: California
+    date: '2025-09-25'
+    overnight: true
+    approximate: true
+    locality: Coarsegold
+  geometry:
+    type: Point
+    coordinates: [-119.70098, 37.26217]
+- type: Feature
+  properties:
+    name: Tonopah Dispersed Camping
+    loop: 4
+    state: Nevada
+    date: '2025-09-28'
+    overnight: true
+    approximate: true
+    locality: Tonopah
+  geometry:
+    type: Point
+    coordinates: [-117.23008, 38.06716]
+- type: Feature
+  properties:
+    name: Great Basin National Park
+    loop: 4
+    state: Nevada
+    date: '2025-09-29'
+  geometry:
+    type: Point
+    coordinates: [-114.257978, 38.946174]
+- type: Feature
+  properties:
+    name: Sacramento Pass Recreation area
+    loop: 4
+    state: Nevada
+    date: '2025-09-29'
+    overnight: true
+    approximate: true
+    locality: Baker
+  geometry:
+    type: Point
+    coordinates: [-114.12277, 39.01328]
+- type: Feature
+  properties:
+    name: Walmart Supercenter
+    loop: 4
+    state: Colorado
+    date: '2025-09-30'
+    approximate: true
+    locality: Rifle
+  geometry:
+    type: Point
+    coordinates: [-107.78312, 39.5347]
+- type: Feature
+  properties:
+    name: Rocky Mountain National Park
+    loop: 4
+    state: Colorado
+    date: '2025-10-01'
+  geometry:
+    type: Point
+    coordinates: [-105.697288, 40.355692]
+- type: Feature
+  properties:
+    name: Red Rocks Park & Amphitheatre
+    loop: 4
+    state: Colorado
+    date: '2025-10-01'
+    approximate: true
+    locality: Morrison
+  geometry:
+    type: Point
+    coordinates: [-105.1911, 39.6536]
+- type: Feature
+  properties:
+    name: Colorado Springs
+    loop: 4
+    state: Colorado
+    date: '2025-10-01'
+  geometry:
+    type: Point
+    coordinates: [-104.82136, 38.83388]
+- type: Feature
+  properties:
+    name: Karrer Park
+    loop: 4
+    state: Nebraska
+    date: '2025-10-05'
+    overnight: true
+    approximate: true
+    locality: McCook
+  geometry:
+    type: Point
+    coordinates: [-100.62571, 40.20195]
+- type: Feature
+  properties:
+    name: Quinter
+    loop: 4
+    state: Kansas
+    date: '2025-10-06'
+  geometry:
+    type: Point
+    coordinates: [-100.23236, 39.06945]
+- type: Feature
+  properties:
+    name: Manhattan, Kansas
+    loop: 4
+    state: Kansas
+    date: '2025-10-06'
+    approximate: true
+    locality: Manhattan
+  geometry:
+    type: Point
+    coordinates: [-96.57167, 39.18361]
+- type: Feature
+  properties:
+    name: Harvest Hosts request, Overland Park
+    loop: 4
+    state: Kansas
+    date: '2025-10-06'
+    future: true
+    approximate: true
+    locality: Overland Park
+  geometry:
+    type: Point
+    coordinates: [-94.67079, 38.98223]
+- type: Feature
+  properties:
+    name: St. Louis
+    loop: 4
+    state: Missouri
+    date: '2025-10-08'
+  geometry:
+    type: Point
+    coordinates: [-90.24925, 38.63162]
+- type: Feature
+  properties:
+    name: Gateway Grizzlies
+    loop: 4
+    state: Illinois
+    date: '2025-10-08'
+    future: true
+    approximate: true
+    locality: Sauget
+  geometry:
+    type: Point
+    coordinates: [-90.18483, 38.59644]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 4
+    state: Indiana
+    date: '2025-10-09'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 5
+    state: Indiana
+    date: '2025-10-16'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: Walmart Supercenter
+    loop: 5
+    state: Ohio
+    date: '2025-10-16'
+    approximate: true
+    locality: Perrysburg
+  geometry:
+    type: Point
+    coordinates: [-83.62716, 41.557]
+- type: Feature
+  properties:
+    name: Beaver Falls
+    loop: 5
+    state: Pennsylvania
+    date: '2025-10-17'
+  geometry:
+    type: Point
+    coordinates: [-80.31923, 40.75201]
+- type: Feature
+  properties:
+    name: Watkins Glen KOA
+    loop: 5
+    state: New York
+    date: '2025-10-18'
+    overnight: true
+    approximate: true
+    locality: Watkins Glen
+  geometry:
+    type: Point
+    coordinates: [-76.87329, 42.38063]
+- type: Feature
+  properties:
+    name: Colonial Williamsburg
+    loop: 5
+    state: Virginia
+    date: '2025-10-25'
+    approximate: true
+    locality: Williamsburg
+  geometry:
+    type: Point
+    coordinates: [-76.70746, 37.2707]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 5
+    state: Indiana
+    date: '2025-11-03'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 6
+    state: Indiana
+    date: '2025-10-17'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: Beaver Falls
+    loop: 6
+    state: Pennsylvania
+    date: '2025-10-17'
+  geometry:
+    type: Point
+    coordinates: [-80.31923, 40.75201]
+- type: Feature
+  properties:
+    name: Watkins Glen KOA
+    loop: 6
+    state: New York
+    date: '2025-10-18'
+    overnight: true
+    approximate: true
+    locality: Watkins Glen
+  geometry:
+    type: Point
+    coordinates: [-76.87329, 42.38063]
+- type: Feature
+  properties:
+    name: Hershey
+    loop: 6
+    state: Pennsylvania
+    date: '2025-10-24'
+  geometry:
+    type: Point
+    coordinates: [-76.65025, 40.28592]
+- type: Feature
+  properties:
+    name: Gettysburg
+    loop: 6
+    state: Pennsylvania
+    date: '2025-10-25'
+  geometry:
+    type: Point
+    coordinates: [-77.2311, 39.83093]
+- type: Feature
+  properties:
+    name: Maryland
+    loop: 6
+    state: Maryland
+    date: '2025-10-26'
+  geometry: null
+- type: Feature
+  properties:
+    name: Williamsburg
+    loop: 6
+    state: Virginia
+    date: '2025-10-26'
+  geometry:
+    type: Point
+    coordinates: [-76.70746, 37.2707]
+- type: Feature
+  properties:
+    name: Louisville
+    loop: 6
+    state: Kentucky
+    date: '2025-11-13'
+  geometry:
+    type: Point
+    coordinates: [-85.75941, 38.25424]
+- type: Feature
+  properties:
+    name: Camp Hatteras RV Resort
+    loop: 6
+    state: North Carolina
+    date: '2025-11-13'
+    overnight: true
+  geometry:
+    type: Point
+    coordinates: [-75.46606, 35.57815]
+- type: Feature
+  properties:
+    name: Corydon
+    loop: 6
+    state: Indiana
+    date: '2025-11-13'
+  geometry:
+    type: Point
+    coordinates: [-86.12192, 38.21201]
+- type: Feature
+  properties:
+    name: Lincoln Boyhood National Memorial
+    loop: 6
+    state: Indiana
+    date: '2025-11-13'
+  geometry:
+    type: Point
+    coordinates: [-86.996569, 38.11817]
+- type: Feature
+  properties:
+    name: Raleigh
+    loop: 6
+    state: North Carolina
+    date: '2025-11-13'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-78.63861, 35.7721]
+- type: Feature
+  properties:
+    name: Dublin
+    loop: 6
+    state: Ohio
+    date: '2025-11-13'
+  geometry:
+    type: Point
+    coordinates: [-83.11408, 40.09923]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 6
+    state: Indiana
+    date: '2025-11-16'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 7
+    state: Indiana
+    date: '2025-11-14'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: Der Dutchman
+    loop: 7
+    state: Ohio
+    date: '2025-11-14'
+    overnight: true
+    approximate: true
+    locality: Plain City
+  geometry:
+    type: Point
+    coordinates: [-83.26742, 40.10756]
+- type: Feature
+  properties:
+    name: Dublin
+    loop: 7
+    state: Ohio
+    date: '2025-11-14'
+  geometry:
+    type: Point
+    coordinates: [-83.11408, 40.09923]
+- type: Feature
+  properties:
+    name: Cracker Barrel
+    loop: 7
+    state: Tennessee
+    date: '2025-11-15'
+    approximate: true
+    locality: Goodlettsville
+  geometry:
+    type: Point
+    coordinates: [-86.71333, 36.32311]
+- type: Feature
+  properties:
+    name: Nashville
+    loop: 7
+    state: Tennessee
+    date: '2025-11-15'
+  geometry:
+    type: Point
+    coordinates: [-86.78444, 36.16589]
+- type: Feature
+  properties:
+    name: Cracker Barrel
+    loop: 7
+    state: Mississippi
+    date: '2025-11-16'
+    approximate: true
+    locality: Saltillo
+  geometry:
+    type: Point
+    coordinates: [-88.68172, 34.37649]
+- type: Feature
+  properties:
+    name: Natchez Trace Parkway Visitor Center
+    loop: 7
+    state: Mississippi
+    date: '2025-11-17'
+  geometry:
+    type: Point
+    coordinates: [-88.709616, 34.329895]
+- type: Feature
+  properties:
+    name: Elvis Presley Birthplace & Museum
+    loop: 7
+    state: Mississippi
+    date: '2025-11-17'
+    approximate: true
+    locality: Tupelo
+  geometry:
+    type: Point
+    coordinates: [-88.70464, 34.25807]
+- type: Feature
+  properties:
+    name: Foggy Waters Marina
+    loop: 7
+    state: Louisiana
+    date: '2025-11-17'
+    future: true
+    approximate: true
+    locality: Slidell
+  geometry:
+    type: Point
+    coordinates: [-89.78117, 30.27519]
+- type: Feature
+  properties:
+    name: Bamboula's
+    loop: 7
+    state: Louisiana
+    date: '2025-11-18'
+    approximate: true
+    locality: New Orleans
+  geometry:
+    type: Point
+    coordinates: [-90.07507, 29.95465]
+- type: Feature
+  properties:
+    name: New Orleans
+    loop: 7
+    state: Louisiana
+    date: '2025-11-18'
+  geometry:
+    type: Point
+    coordinates: [-90.07507, 29.95465]
+- type: Feature
+  properties:
+    name: Gulpha Gorge Campground
+    loop: 7
+    state: Arkansas
+    date: '2025-11-19'
+    overnight: true
+  geometry:
+    type: Point
+    coordinates: [-93.036041, 34.524357]
+- type: Feature
+  properties:
+    name: Hot Springs National Park
+    loop: 7
+    state: Arkansas
+    date: '2025-11-19'
+  geometry:
+    type: Point
+    coordinates: [-93.063329, 34.524144]
+- type: Feature
+  properties:
+    name: Crater of Diamonds State Park Campground
+    loop: 7
+    state: Arkansas
+    date: '2025-11-20'
+    overnight: true
+    approximate: true
+    locality: Murfreesboro
+  geometry:
+    type: Point
+    coordinates: [-93.6899, 34.06233]
+- type: Feature
+  properties:
+    name: Branson
+    loop: 7
+    state: Missouri
+    date: '2025-11-22'
+  geometry:
+    type: Point
+    coordinates: [-93.21851, 36.64367]
+- type: Feature
+  properties:
+    name: Awesome Acres Pacas and Pyrs
+    loop: 7
+    state: Oklahoma
+    date: '2025-11-23'
+    overnight: true
+    approximate: true
+    locality: Oklahoma City
+  geometry:
+    type: Point
+    coordinates: [-97.51643, 35.46756]
+- type: Feature
+  properties:
+    name: National Cowboy & Western Heritage Museum
+    loop: 7
+    state: Oklahoma
+    date: '2025-11-24'
+    approximate: true
+    locality: Oklahoma City
+  geometry:
+    type: Point
+    coordinates: [-97.51643, 35.46756]
+- type: Feature
+  properties:
+    name: Kansas City area
+    loop: 7
+    state: Missouri
+    date: '2025-11-27'
+    future: true
+    approximate: true
+    locality: Kansas City
+  geometry:
+    type: Point
+    coordinates: [-94.57857, 39.09973]
+- type: Feature
+  properties:
+    name: Manna Meadows Alpacas
+    loop: 7
+    state: Kansas
+    date: '2025-11-27'
+    overnight: true
+    approximate: true
+    locality: Bonner Springs
+  geometry:
+    type: Point
+    coordinates: [-94.88358, 39.05973]
+- type: Feature
+  properties:
+    name: Iowa City event
+    loop: 7
+    state: Iowa
+    date: '2025-11-28'
+    approximate: true
+    locality: Iowa City
+  geometry:
+    type: Point
+    coordinates: [-91.53017, 41.66113]
+- type: Feature
+  properties:
+    name: Highlander Hotel
+    loop: 7
+    state: Iowa
+    date: '2025-11-28'
+    overnight: true
+    approximate: true
+    locality: Iowa City
+  geometry:
+    type: Point
+    coordinates: [-91.53017, 41.66113]
+- type: Feature
+  properties:
+    name: Sam's Club
+    loop: 7
+    state: Iowa
+    date: '2025-11-29'
+    approximate: true
+    locality: Council Bluffs
+  geometry:
+    type: Point
+    coordinates: [-95.86083, 41.26194]
+- type: Feature
+  properties:
+    name: Harvest Hosts stay, Lincoln area
+    loop: 7
+    state: Nebraska
+    date: '2025-11-29'
+    overnight: true
+    approximate: true
+    locality: Lincoln
+  geometry:
+    type: Point
+    coordinates: [-96.66696, 40.8]
+- type: Feature
+  properties:
+    name: Walmart Supercenter
+    loop: 7
+    state: Colorado
+    date: '2025-11-30'
+    approximate: true
+    locality: La Junta
+  geometry:
+    type: Point
+    coordinates: [-103.54383, 37.98501]
+- type: Feature
+  properties:
+    name: Great Sand Dunes National Park
+    loop: 7
+    state: Colorado
+    date: '2025-12-01'
+  geometry:
+    type: Point
+    coordinates: [-105.591957, 37.792568]
+- type: Feature
+  properties:
+    name: Mesa Verde National Park
+    loop: 7
+    state: Colorado
+    date: '2025-12-01'
+  geometry:
+    type: Point
+    coordinates: [-108.462403, 37.239083]
+- type: Feature
+  properties:
+    name: Ute Mountain Travel Center
+    loop: 7
+    state: Colorado
+    date: '2025-12-01'
+    approximate: true
+    locality: Towaoc
+  geometry:
+    type: Point
+    coordinates: [-108.72954, 37.20444]
+- type: Feature
+  properties:
+    name: Grand Canyon National Park
+    loop: 7
+    state: Arizona
+    date: '2025-12-02'
+  geometry:
+    type: Point
+    coordinates: [-112.121516, 36.000117]
+- type: Feature
+  properties:
+    name: Trailer Village RV Park
+    loop: 7
+    state: Arizona
+    date: '2025-12-02'
+    overnight: true
+  geometry:
+    type: Point
+    coordinates: [-112.115001, 36.052812]
+- type: Feature
+  properties:
+    name: Tom's Best Spring Rd Dispersed Camping Area (USFS)
+    loop: 7
+    state: Utah
+    date: '2025-12-04'
+    overnight: true
+    approximate: true
+    locality: Panguitch
+  geometry:
+    type: Point
+    coordinates: [-112.43576, 37.82276]
+- type: Feature
+  properties:
+    name: Bryce Canyon National Park
+    loop: 7
+    state: Utah
+    date: '2025-12-04'
+  geometry:
+    type: Point
+    coordinates: [-112.182669, 37.583991]
+- type: Feature
+  properties:
+    name: Zion National Park
+    loop: 7
+    state: Utah
+    date: '2025-12-05'
+  geometry:
+    type: Point
+    coordinates: [-113.026514, 37.298393]
+- type: Feature
+  properties:
+    name: Harvest Hosts stay, Hurricane area
+    loop: 7
+    state: Utah
+    date: '2025-12-05'
+    overnight: true
+    approximate: true
+    locality: Hurricane
+  geometry:
+    type: Point
+    coordinates: [-113.28995, 37.17526]
+- type: Feature
+  properties:
+    name: Gravel lot near Las Vegas
+    loop: 7
+    state: Nevada
+    date: '2025-12-06'
+    approximate: true
+    locality: Las Vegas
+  geometry:
+    type: Point
+    coordinates: [-115.13722, 36.17497]
+- type: Feature
+  properties:
+    name: Las Vegas
+    loop: 7
+    state: Nevada
+    date: '2025-12-06'
+  geometry:
+    type: Point
+    coordinates: [-115.13722, 36.17497]
+- type: Feature
+  properties:
+    name: Furnace Creek Campground
+    loop: 7
+    state: California
+    date: '2025-12-07'
+    overnight: true
+  geometry:
+    type: Point
+    coordinates: [-116.868158, 36.465754]
+- type: Feature
+  properties:
+    name: Death Valley National Park
+    loop: 7
+    state: California
+    date: '2025-12-08'
+  geometry:
+    type: Point
+    coordinates: [-117.134395, 36.487537]
+- type: Feature
+  properties:
+    name: Harvest Hosts stay, Twentynine Palms area
+    loop: 7
+    state: California
+    date: '2025-12-09'
+    overnight: true
+    approximate: true
+    locality: Twentynine Palms
+  geometry:
+    type: Point
+    coordinates: [-116.05417, 34.13556]
+- type: Feature
+  properties:
+    name: Joshua Tree National Park
+    loop: 7
+    state: California
+    date: '2025-12-09'
+  geometry:
+    type: Point
+    coordinates: [-115.839812, 33.914185]
+- type: Feature
+  properties:
+    name: Saguaro National Park - Tucson Mountain District
+    loop: 7
+    state: Arizona
+    date: '2025-12-10'
+  geometry:
+    type: Point
+    coordinates: [-111.1979, 32.2577]
+- type: Feature
+  properties:
+    name: Harvest Hosts request, Tucson area
+    loop: 7
+    state: Arizona
+    date: '2025-12-10'
+    future: true
+    approximate: true
+    locality: Tucson
+  geometry:
+    type: Point
+    coordinates: [-110.92648, 32.22174]
+- type: Feature
+  properties:
+    name: White Sands National Park
+    loop: 7
+    state: New Mexico
+    date: '2025-12-12'
+  geometry:
+    type: Point
+    coordinates: [-106.333346, 32.779079]
+- type: Feature
+  properties:
+    name: Oliver Lee Memorial State Park Campground
+    loop: 7
+    state: New Mexico
+    date: '2025-12-12'
+    overnight: true
+    approximate: true
+    locality: Alamogordo
+  geometry:
+    type: Point
+    coordinates: [-105.96027, 32.89953]
+- type: Feature
+  properties:
+    name: Carlsbad Caverns National Park
+    loop: 7
+    state: New Mexico
+    date: '2025-12-13'
+  geometry:
+    type: Point
+    coordinates: [-104.552969, 32.140895]
+- type: Feature
+  properties:
+    name: I-10 westbound picnic area
+    loop: 7
+    state: Texas
+    date: '2025-12-13'
+    approximate: true
+    locality: Kerrville
+  geometry:
+    type: Point
+    coordinates: [-99.14032, 30.04743]
+- type: Feature
+  properties:
+    name: San Antonio
+    loop: 7
+    state: Texas
+    date: '2025-12-14'
+  geometry:
+    type: Point
+    coordinates: [-98.49363, 29.42412]
+- type: Feature
+  properties:
+    name: San Antonio KOA
+    loop: 7
+    state: Texas
+    date: '2025-12-14'
+    overnight: true
+    approximate: true
+    locality: San Antonio
+  geometry:
+    type: Point
+    coordinates: [-98.49363, 29.42412]
+- type: Feature
+  properties:
+    name: Waco
+    loop: 7
+    state: Texas
+    date: '2025-12-16'
+  geometry:
+    type: Point
+    coordinates: [-97.14667, 31.54933]
+- type: Feature
+  properties:
+    name: Dallas
+    loop: 7
+    state: Texas
+    date: '2025-12-16'
+  geometry:
+    type: Point
+    coordinates: [-96.80667, 32.78306]
+- type: Feature
+  properties:
+    name: Grand Prairie
+    loop: 7
+    state: Texas
+    date: '2025-12-16'
+  geometry:
+    type: Point
+    coordinates: [-96.99778, 32.74596]
+- type: Feature
+  properties:
+    name: Bolder Adventure Park
+    loop: 7
+    state: Texas
+    date: '2025-12-16'
+    approximate: true
+    locality: Grand Prairie
+  geometry:
+    type: Point
+    coordinates: [-96.99778, 32.74596]
+- type: Feature
+  properties:
+    name: I-55 northbound truck parking area
+    loop: 7
+    state: Arkansas
+    date: '2025-12-18'
+    approximate: true
+    locality: Keiser
+  geometry:
+    type: Point
+    coordinates: [-90.09981, 35.67452]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 7
+    state: Indiana
+    date: '2025-12-19'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 8
+    state: Indiana
+    date: '2026-01-14'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: Huntsville
+    loop: 8
+    state: Alabama
+    date: '2026-01-14'
+  geometry:
+    type: Point
+    coordinates: [-86.58594, 34.7304]
+- type: Feature
+  properties:
+    name: Piper And Leaf Tea
+    loop: 8
+    state: Alabama
+    date: '2026-01-15'
+    approximate: true
+    locality: Huntsville
+  geometry:
+    type: Point
+    coordinates: [-86.58594, 34.7304]
+- type: Feature
+  properties:
+    name: Pensacola
+    loop: 8
+    state: Florida
+    date: '2026-01-16'
+  geometry:
+    type: Point
+    coordinates: [-87.21691, 30.42131]
+- type: Feature
+  properties:
+    name: Fort Pickens Campground
+    loop: 8
+    state: Florida
+    date: '2026-01-16'
+    overnight: true
+  geometry:
+    type: Point
+    coordinates: [-87.275973, 30.323208]
+- type: Feature
+  properties:
+    name: Seaside
+    loop: 8
+    state: Florida
+    date: '2026-01-21'
+  geometry:
+    type: Point
+    coordinates: [-86.1384, 30.321]
+- type: Feature
+  properties:
+    name: Panama City
+    loop: 8
+    state: Florida
+    date: '2026-01-21'
+  geometry:
+    type: Point
+    coordinates: [-85.65983, 30.15946]
+- type: Feature
+  properties:
+    name: Lake Placid area stop
+    loop: 8
+    state: Florida
+    date: '2026-01-22'
+    approximate: true
+    locality: Lake Placid
+  geometry:
+    type: Point
+    coordinates: [-81.37124, 27.29834]
+- type: Feature
+  properties:
+    name: Sunshine RV Resort
+    loop: 8
+    state: Florida
+    date: '2026-01-22'
+    overnight: true
+    approximate: true
+    locality: Lake Placid
+  geometry:
+    type: Point
+    coordinates: [-81.37124, 27.29834]
+- type: Feature
+  properties:
+    name: Fort Myers
+    loop: 8
+    state: Florida
+    date: '2026-01-29'
+  geometry:
+    type: Point
+    coordinates: [-81.84059, 26.62168]
+- type: Feature
+  properties:
+    name: Hipcamp stay, Alva area
+    loop: 8
+    state: Florida
+    date: '2026-01-29'
+    overnight: true
+    approximate: true
+    locality: Alva
+  geometry:
+    type: Point
+    coordinates: [-81.61008, 26.71562]
+- type: Feature
+  properties:
+    name: Everglades National Park
+    loop: 8
+    state: Florida
+    date: '2026-02-02'
+  geometry:
+    type: Point
+    coordinates: [-80.882003, 25.372942]
+- type: Feature
+  properties:
+    name: Key West
+    loop: 8
+    state: Florida
+    date: '2026-02-02'
+  geometry:
+    type: Point
+    coordinates: [-81.78163, 24.55524]
+- type: Feature
+  properties:
+    name: Harvest Hosts stay, Miami area
+    loop: 8
+    state: Florida
+    date: '2026-02-02'
+    overnight: true
+    approximate: true
+    locality: Miami
+  geometry:
+    type: Point
+    coordinates: [-80.19366, 25.77427]
+- type: Feature
+  properties:
+    name: Biscayne National Park
+    loop: 8
+    state: Florida
+    date: '2026-02-03'
+  geometry:
+    type: Point
+    coordinates: [-80.210239, 25.490587]
+- type: Feature
+  properties:
+    name: Schnebly Redland’s Winery
+    loop: 8
+    state: Florida
+    date: '2026-02-03'
+    overnight: true
+    approximate: true
+    locality: Homestead
+  geometry:
+    type: Point
+    coordinates: [-80.47756, 25.46872]
+- type: Feature
+  properties:
+    name: Jupiter
+    loop: 8
+    state: Florida
+    date: '2026-02-06'
+  geometry:
+    type: Point
+    coordinates: [-80.09421, 26.93422]
+- type: Feature
+  properties:
+    name: Fort Pierce Downtown KOA
+    loop: 8
+    state: Florida
+    date: '2026-02-06'
+    overnight: true
+    approximate: true
+    locality: Fort Pierce
+  geometry:
+    type: Point
+    coordinates: [-80.32561, 27.44671]
+- type: Feature
+  properties:
+    name: Cracker Barrel
+    loop: 8
+    state: Florida
+    date: '2026-02-09'
+    approximate: true
+    locality: Vero Beach
+  geometry:
+    type: Point
+    coordinates: [-80.39727, 27.63864]
+- type: Feature
+  properties:
+    name: Home Depot
+    loop: 8
+    state: Florida
+    date: '2026-02-09'
+  geometry: null
+- type: Feature
+  properties:
+    name: Orlando
+    loop: 8
+    state: Florida
+    date: '2026-02-10'
+    overnight: true
+    note: We stayed in the Orlando area.
+  geometry:
+    type: Point
+    coordinates: [-81.37924, 28.53834]
+- type: Feature
+  properties:
+    name: Walt Disney World
+    loop: 8
+    state: Florida
+    date: '2026-02-10'
+  geometry:
+    type: Point
+    coordinates: [-81.58257, 28.41167]
+- type: Feature
+  properties:
+    name: Harvest Hosts stay, Florida
+    loop: 8
+    state: Florida
+    date: '2026-02-13'
+    overnight: true
+  geometry: null
+- type: Feature
+  properties:
+    name: St. Augustine
+    loop: 8
+    state: Florida
+    date: '2026-02-14'
+  geometry:
+    type: Point
+    coordinates: [-81.31452, 29.89469]
+- type: Feature
+  properties:
+    name: Savannah
+    loop: 8
+    state: Georgia
+    date: '2026-02-16'
+  geometry:
+    type: Point
+    coordinates: [-81.09983, 32.08354]
+- type: Feature
+  properties:
+    name: Coach’s Corner
+    loop: 8
+    state: Georgia
+    date: '2026-02-16'
+    future: true
+    approximate: true
+    locality: Thunderbolt
+  geometry:
+    type: Point
+    coordinates: [-81.04983, 32.03354]
+- type: Feature
+  properties:
+    name: Charleston
+    loop: 8
+    state: South Carolina
+    date: '2026-02-17'
+  geometry:
+    type: Point
+    coordinates: [-79.93275, 32.77632]
+- type: Feature
+  properties:
+    name: James Island County Park Campground
+    loop: 8
+    state: South Carolina
+    date: '2026-02-17'
+    overnight: true
+    approximate: true
+    locality: Charleston
+  geometry:
+    type: Point
+    coordinates: [-79.93275, 32.77632]
+- type: Feature
+  properties:
+    name: Congaree National Park
+    loop: 8
+    state: South Carolina
+    date: '2026-02-24'
+  geometry:
+    type: Point
+    coordinates: [-80.748678, 33.791875]
+- type: Feature
+  properties:
+    name: Charlotte
+    loop: 8
+    state: North Carolina
+    date: '2026-02-24'
+  geometry:
+    type: Point
+    coordinates: [-80.84313, 35.22709]
+- type: Feature
+  properties:
+    name: Harvest Hosts request, Charlotte area
+    loop: 8
+    state: North Carolina
+    date: '2026-02-24'
+    future: true
+    approximate: true
+    locality: Charlotte
+  geometry:
+    type: Point
+    coordinates: [-80.84313, 35.22709]
+- type: Feature
+  properties:
+    name: Columbus (location unspecified)
+    loop: 8
+    date: '2026-02-25'
+  geometry: null
+- type: Feature
+  properties:
+    name: West Lafayette
+    loop: 8
+    state: Indiana
+    date: '2026-02-26'
+  geometry:
+    type: Point
+    coordinates: [-86.90807, 40.42587]
+- type: Feature
+  properties:
+    name: Bozeman
+    loop: 9
+    state: Montana
+    future: true
+  geometry:
+    type: Point
+    coordinates: [-111.02578, 45.68743]

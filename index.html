@@ -68,9 +68,9 @@
               <div class="legend" aria-label="Map legend">
                 <span><i class="legend-dot overnight"></i> Overnight</span>
                 <span><i class="legend-dot stop"></i> Other stop</span>
-                <span id="planned-key" hidden><i class="legend-dot planned"></i> Planned</span>
+                <span id="planned-key" hidden><i class="legend-dot planned"></i> Unconfirmed</span>
               </div>
-              <small>Lines connect stops in order.</small>
+              <small>Lines connect mapped stops on the driving route.</small>
             </div>
           </div>
           <div class="itinerary">
@@ -105,7 +105,7 @@
             <button type="button" data-status="all" aria-pressed="true">All states</button>
             <button type="button" data-status="overnight" aria-pressed="false">Stayed overnight</button>
             <button type="button" data-status="stop" aria-pressed="false">Other stops</button>
-            <button type="button" data-status="planned" aria-pressed="false" hidden>Planned</button>
+            <button type="button" data-status="planned" aria-pressed="false" hidden>Unconfirmed</button>
             <button type="button" data-status="unlogged" aria-pressed="false">No stops logged</button>
           </div>
         </div>
@@ -120,7 +120,11 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="wordmark" href="https://blackary.com/"><span class="brand-mark" aria-hidden="true">✦</span> Blackwood Road Trip</a>
-      <a href="https://www.nps.gov/acad/learn/nature/coasts.htm">Acadia photo by Kent Miller / National Park Service</a>
+      <div class="credits">
+        <a href="https://www.nps.gov/acad/learn/nature/coasts.htm">Acadia photo by Kent Miller / National Park Service</a>
+        <span aria-hidden="true">·</span>
+        <span>Location data from <a href="https://www.geonames.org/">GeoNames</a> and <a href="https://www.nps.gov/subjects/digital/nps-data-api.htm">NPS</a></span>
+      </div>
     </div>
   </footer>
 </body>

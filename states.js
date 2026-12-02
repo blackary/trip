@@ -3,7 +3,7 @@ const nonStates = new Set(["District of Columbia", "Puerto Rico"]);
 const statusLabels = {
   overnight: "Overnight",
   stop: "Other stop",
-  planned: "Planned",
+  planned: "Unconfirmed",
   unlogged: "No stops logged",
 };
 
