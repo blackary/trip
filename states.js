@@ -1,111 +1,46 @@
-// states.js
-// Handles state list logic for the trip map
+const nonStates = new Set(["District of Columbia", "Puerto Rico"]);
 
-// Returns a Promise that resolves to an array of all state names
-function getAllStates() {
-  return fetch('us-states.json')
-    .then(response => response.json())
-    .then(statesData => statesData.features.map(f => f.properties.name));
+const statusLabels = {
+  overnight: "Overnight",
+  stop: "Other stop",
+  planned: "Unconfirmed",
+  unlogged: "No stops logged",
+};
+
+const statusOrder = ["overnight", "stop", "planned", "unlogged"];
+
+// Check a ring with ray casting, counting points on its edge as inside.
+function ringContains([x, y], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[j];
+    const [bx, by] = ring[i];
+    const crosses = (ay > y) !== (by > y);
+    const onSegment = x >= Math.min(ax, bx) && x <= Math.max(ax, bx)
+      && y >= Math.min(ay, by) && y <= Math.max(ay, by)
+      && Math.abs((x - ax) * (by - ay) - (y - ay) * (bx - ax)) < 1e-10;
+    if (onSegment) return true;
+    if (crosses && x < ax + (bx - ax) * (y - ay) / (by - ay)) inside = !inside;
+  }
+  return inside;
 }
 
-// Returns a Promise that resolves to a Set of visited state names given tripPoints
-function getVisitedStates(tripPoints) {
-  return fetch('us-states.json')
-    .then(response => response.json())
-    .then(statesData => {
-      const visitedStates = new Set();
-      statesData.features.forEach(feature => {
-        try {
-          if (!feature.geometry || !feature.geometry.coordinates) {
-            return;
-          }
-          let polygons = [];
-          if (feature.geometry.type === 'Polygon') {
-            polygons = [feature.geometry.coordinates];
-          } else if (feature.geometry.type === 'MultiPolygon') {
-            polygons = feature.geometry.coordinates;
-          } else {
-            return;
-          }
-          let isVisited = false;
-          for (const polyCoords of polygons) {
-            if (!polyCoords[0] || polyCoords[0].length < 4) {
-              continue;
-            }
-            const ring = polyCoords[0];
-            if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
-              ring.push(ring[0]);
-            }
-            const statePolygon = turf.polygon([ring]);
-            isVisited = tripPoints.some(point => {
-              try {
-                const pointFeature = turf.point(point.geometry.coordinates);
-                return turf.booleanPointInPolygon(pointFeature, statePolygon);
-              } catch (e) {
-                return false;
-              }
-            });
-            if (isVisited) break;
-          }
-          if (isVisited) {
-            visitedStates.add(feature.properties.name);
-          }
-        } catch (e) {
-          // Ignore errors for individual states
-        }
-      });
-      return visitedStates;
-    });
+function findJurisdiction(point, states) {
+  return states.find(({ geometry }) => {
+    const polygons = geometry.type === "MultiPolygon" ? geometry.coordinates : [geometry.coordinates];
+    return polygons.some(([outer, ...holes]) => ringContains(point, outer)
+      && !holes.some((hole) => ringContains(point, hole)));
+  })?.properties.name;
 }
 
-// Returns a Promise that resolves to a Set of planned (future) state names given tripPoints
-function getPlannedStates(tripPoints) {
-  // Only consider points with future === true
-  const futurePoints = tripPoints.filter(point => point.properties && point.properties.future === true);
-  return fetch('us-states.json')
-    .then(response => response.json())
-    .then(statesData => {
-      const plannedStates = new Set();
-      statesData.features.forEach(feature => {
-        try {
-          if (!feature.geometry || !feature.geometry.coordinates) {
-            return;
-          }
-          let polygons = [];
-          if (feature.geometry.type === 'Polygon') {
-            polygons = [feature.geometry.coordinates];
-          } else if (feature.geometry.type === 'MultiPolygon') {
-            polygons = feature.geometry.coordinates;
-          } else {
-            return;
-          }
-          let isPlanned = false;
-          for (const polyCoords of polygons) {
-            if (!polyCoords[0] || polyCoords[0].length < 4) {
-              continue;
-            }
-            const ring = polyCoords[0];
-            if (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
-              ring.push(ring[0]);
-            }
-            const statePolygon = turf.polygon([ring]);
-            isPlanned = futurePoints.some(point => {
-              try {
-                const pointFeature = turf.point(point.geometry.coordinates);
-                return turf.booleanPointInPolygon(pointFeature, statePolygon);
-              } catch (e) {
-                return false;
-              }
-            });
-            if (isPlanned) break;
-          }
-          if (isPlanned) {
-            plannedStates.add(feature.properties.name);
-          }
-        } catch (e) {
-          // Ignore errors for individual states
-        }
-      });
-      return plannedStates;
-    });
+function getJurisdictionStatuses(stops) {
+  const statuses = new Map();
+  for (const { jurisdiction, status } of stops) {
+    if (!jurisdiction) continue;
+    const current = statuses.get(jurisdiction) || "unlogged";
+    if (statusOrder.indexOf(status) < statusOrder.indexOf(current)) {
+      statuses.set(jurisdiction, status);
+    }
+  }
+  return statuses;
 }
