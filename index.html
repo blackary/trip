@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.1/dist/js-yaml.min.js"></script>
+  <script defer src="map-config.js"></script>
   <script defer src="states.js"></script>
   <script defer src="trip.js"></script>
 </head>
@@ -46,7 +47,7 @@
     </section>
 
     <dl class="trip-stats" aria-label="Trip totals">
-      <div><dd><span id="total-overnight">–</span><small> / 50</small></dd><dt>States with an overnight</dt></div>
+      <div><dd><span id="total-visited">–</span><small> / 50</small></dd><dt>States visited</dt></div>
       <div><dd id="total-stops">–</dd><dt>Logged stops</dt></div>
       <div><dd id="total-loops">–</dd><dt>Itinerary sections</dt></div>
     </dl>
@@ -93,13 +94,13 @@
       <p class="eyebrow"><span aria-hidden="true"></span> The goal</p>
       <div class="section-heading">
         <h2 id="states-title">A night in every state</h2>
-        <p>A state counts when the journal records an overnight stay.</p>
+        <p>The state list shows the stops and overnight stays recorded in the itinerary.</p>
       </div>
       <div class="tracker">
         <div class="tracker-top">
           <div>
-            <p id="tracker-scope" class="scope"></p>
             <p id="tracker-progress" class="tracker-progress"></p>
+            <p id="tracker-scope" class="scope"></p>
           </div>
           <div id="state-filters" class="state-filters" role="group" aria-label="Filter states">
             <button type="button" data-status="all" aria-pressed="true">All states</button>
@@ -109,7 +110,7 @@
             <button type="button" data-status="unlogged" aria-pressed="false">No stops logged</button>
           </div>
         </div>
-        <progress id="state-progress" max="50" value="0" aria-label="States with an overnight stay"></progress>
+        <progress id="state-progress" max="50" value="0" aria-label="States visited"></progress>
         <p id="state-count" class="sr-only" role="status"></p>
         <ul id="state-list" class="state-list"></ul>
         <p id="state-empty" class="empty" hidden>No states match this filter.</p>

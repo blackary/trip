@@ -1,4 +1,5 @@
 type: FeatureCollection
+visitedStateCount: 48
 loops:
   1:
     name: Great Lakes
@@ -20,7 +21,6 @@ loops:
     name: Pennsylvania & Virginia
     summary: The shorter October itinerary through Pennsylvania, New York, and Williamsburg.
     dates: Oct 16–Nov 3, 2025
-    connect: false
   6:
     name: Mid-Atlantic
     summary: An overlapping itinerary through Pennsylvania, Williamsburg, and the Outer Banks.
