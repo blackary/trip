@@ -6,13 +6,14 @@ let stops;
 let jurisdictions;
 let loopNames;
 let loops;
+let tripStates;
+let visitedStates;
 let selectedLoop = "all";
 let stateFilter = "all";
 let displayedStops = [];
 let scopedStatuses;
 let selectedStop;
 let map;
-let stateLayer;
 const routeLayers = new Map();
 const markers = new Map();
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -89,6 +90,7 @@ function renderLoopButtons() {
     const nextLoop = button.dataset.loop === "all" ? "all" : Number(button.dataset.loop);
     if (nextLoop === selectedLoop) return;
     selectedLoop = nextLoop;
+    ui["stop-search"].value = "";
     updateView();
   });
 }
@@ -149,51 +151,71 @@ function renderStops() {
 }
 
 function renderStates() {
-  const states = jurisdictions
-    .map(({ properties }) => properties.name)
-    .filter((name) => !nonStates.has(name));
-  const stateRows = states.map((name) => ({ name, status: scopedStatuses.get(name) || "unlogged" }));
-  const overnight = stateRows.filter((state) => state.status === "overnight").length;
-  const hasPlanned = stateRows.some((state) => state.status === "planned");
-  if (!hasPlanned && stateFilter === "planned") {
-    stateFilter = "all";
-    if (document.activeElement === ui["state-filters"].querySelector('[data-status="planned"]')) {
-      ui["state-filters"].querySelector('[data-status="all"]').focus();
-    }
-  }
+  const stateRows = tripStates.map((name) => ({
+    name,
+    visited: visitedStates.has(name),
+    overnight: scopedStatuses.get(name) === "overnight",
+  }));
+  const overnight = stateRows.filter((state) => state.overnight).length;
+  const scope = selectedLoop === "all" ? "Entire trip" : `Through ${loopName(selectedLoop)}`;
+  ui["tracker-scope"].textContent = `${overnight} states with logged overnights · ${scope}`;
   for (const button of ui["state-filters"].querySelectorAll("button")) {
-    button.hidden = button.dataset.status === "planned" && !hasPlanned;
     button.setAttribute("aria-pressed", String(button.dataset.status === stateFilter));
   }
-  ui["tracker-scope"].textContent = selectedLoop === "all" ? "Entire trip" : `Through ${loopName(selectedLoop)}`;
-  ui["tracker-progress"].textContent = `Overnights in ${overnight} of ${states.length} states`;
-  ui["state-progress"].max = states.length;
-  ui["state-progress"].value = overnight;
 
-  const rows = stateRows
-    .filter(({ status }) => stateFilter === "all" || stateFilter === status)
-    .sort((a, b) => statusOrder.indexOf(a.status) - statusOrder.indexOf(b.status)
-      || a.name.localeCompare(b.name));
-  const items = rows.map(({ name, status }) => {
-    const item = element("li", status);
-    const dot = element("span", `legend-dot ${status}`);
-    dot.setAttribute("aria-hidden", "true");
-    item.append(dot, document.createTextNode(name), element("span", "sr-only", ` — ${statusLabels[status]}`));
-    return item;
-  });
+  const items = stateRows
+    .filter(({ visited, overnight }) => stateFilter === "all"
+      || (stateFilter === "visited" && visited)
+      || (stateFilter === "overnight" && overnight)
+      || (stateFilter === "unvisited" && !visited))
+    .sort((a, b) => Number(b.visited) - Number(a.visited) || a.name.localeCompare(b.name))
+    .map(({ name, visited, overnight }) => {
+      const item = element("li", visited ? "visited" : "unvisited");
+      const dot = element("span", "legend-dot");
+      dot.setAttribute("aria-hidden", "true");
+      const details = element("span");
+      const label = visited ? "Visited" : "Not visited";
+      details.append(document.createTextNode(name));
+      details.append(element("small", "state-label", overnight ? `${label} · Overnight logged` : label));
+      item.append(dot, details);
+      return item;
+    });
   ui["state-list"].replaceChildren(...items);
   ui["state-empty"].hidden = items.length > 0;
   ui["state-count"].textContent = `${items.length} states shown`;
 }
 
 function stateStyle(feature) {
-  const status = scopedStatuses?.get(feature.properties.name);
-  const fills = {
-    overnight: "#a4ba9e",
-    stop: "#e4bd9e",
-    planned: "#acc3d1",
+  const visited = visitedStates.has(feature.properties.name);
+  return {
+    color: "#74897e",
+    weight: 1,
+    fillColor: visited ? "#a4ba9e" : "#e9e8db",
+    fillOpacity: visited ? .58 : .28,
   };
-  return { color: "#74897e", weight: 1, fillColor: fills[status] || "#e9e8db", fillOpacity: status ? .58 : .28 };
+}
+
+function addBasemap() {
+  const osmCredit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  const openStreetMap = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: osmCredit,
+    maxZoom: 19,
+  });
+  const key = window.tripMapConfig?.cartoBasemapKey?.trim();
+  if (!key) {
+    openStreetMap.addTo(map);
+    return;
+  }
+
+  const carto = L.tileLayer(`https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(key)}`, {
+    attribution: `${osmCredit} &copy; <a href="https://carto.com/attributions">CARTO</a>`,
+    maxZoom: 19,
+  });
+  carto.once("tileerror", () => {
+    carto.remove();
+    openStreetMap.addTo(map);
+  });
+  carto.addTo(map);
 }
 
 function initializeMap() {
@@ -210,11 +232,8 @@ function initializeMap() {
   const updateMarkerSize = () => ui.map.classList.toggle("map-overview", map.getZoom() < 5.5);
   map.on("zoomend", updateMarkerSize);
   updateMarkerSize();
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    maxZoom: 19,
-  }).addTo(map);
-  stateLayer = L.geoJSON(jurisdictions, { style: stateStyle, interactive: false }).addTo(map);
+  addBasemap();
+  L.geoJSON(jurisdictions, { style: stateStyle, interactive: false }).addTo(map);
 
   const resetControl = L.control({ position: "topright" });
   resetControl.onAdd = () => {
@@ -239,10 +258,8 @@ function createRoute(loop) {
   const connectedStops = loopNames[loop]?.connect === false
     ? []
     : loopStops.filter((stop) => !stop.offRoute && stop.status !== "planned");
-  for (let index = 1; index < connectedStops.length; index++) {
-    const previous = connectedStops[index - 1];
-    const current = connectedStops[index];
-    L.polyline([previous.latlng, current.latlng], {
+  if (connectedStops.length > 1) {
+    L.polyline(connectedStops.map(({ latlng }) => latlng), {
       color, weight: 2.5, opacity: .8, interactive: false,
     }).addTo(layer);
   }
@@ -294,8 +311,13 @@ function selectStop(id) {
 
 function fitRoute() {
   if (!map) return;
+  map.stop();
+  map.invalidateSize({ pan: false });
   const points = displayedStops.map(({ latlng }) => latlng).filter(Boolean);
-  if (!points.length) return;
+  if (!points.length) {
+    map.setView([41, -92], 4, { animate: false });
+    return;
+  }
   map.fitBounds(L.latLngBounds(points), {
     padding: [29, 29], maxZoom: points.length === 1 ? 9 : 10, animate: false,
   });
@@ -319,7 +341,6 @@ function updateView() {
 
   if (map) {
     map.closePopup();
-    stateLayer.setStyle(stateStyle);
     for (const [loop, layer] of routeLayers) {
       if (selectedLoop === "all" || loop === selectedLoop) layer.addTo(map);
       else layer.remove();
@@ -345,9 +366,16 @@ async function initializeJournal() {
     loopNames = trip.loops || {};
     stops = loadStops(trip.features);
     loops = [...new Set(stops.map(({ loop }) => loop))].sort((a, b) => a - b);
+    tripStates = jurisdictions.map(({ properties }) => properties.name).filter((name) => !nonStates.has(name));
     const statuses = getJurisdictionStatuses(stops);
-    ui["total-overnight"].textContent = [...statuses].filter(([name, status]) =>
-      !nonStates.has(name) && status === "overnight").length;
+    const unvisited = Array.isArray(trip.unvisitedStates) ? new Set(trip.unvisitedStates) : null;
+    visitedStates = new Set(tripStates.filter((name) => unvisited
+      ? !unvisited.has(name)
+      : ["overnight", "stop"].includes(statuses.get(name))));
+    ui["total-visited"].textContent = visitedStates.size;
+    ui["tracker-progress"].textContent = `Visited ${visitedStates.size} of ${tripStates.length} states`;
+    ui["state-progress"].max = tripStates.length;
+    ui["state-progress"].value = visitedStates.size;
     ui["total-stops"].textContent = stops.length;
     ui["total-loops"].textContent = loops.length;
     ui.journal.hidden = false;
