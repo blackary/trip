@@ -2,6 +2,8 @@
 
 This static site runs on GitHub Pages. To preview it, run `python -m http.server` in the repository and open `http://localhost:8000/`. There is no build step.
 
+
+
 ## Configuring the basemap
 
 The site uses OpenStreetMap tiles by default. To enable CARTO, use a [CARTO Basemaps browser key](https://carto.com/basemaps/apikey/). In the [CARTO dashboard](https://dashboard.basemaps.carto.com/), restrict the key's allowed Referer host to `blackary.com`. Add any other hostname that actually serves the site if needed. Set `cartoBasemapKey` in `map-config.js` on the GitHub Pages publishing branch.
