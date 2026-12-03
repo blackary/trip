@@ -10,12 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=2759e3491f23">
+  <link rel="stylesheet" href="styles.css?v=1a2b6de662dc">
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.1/dist/js-yaml.min.js"></script>
   <script defer src="map-config.js?v=071d7aeab2e1"></script>
   <script defer src="states.js?v=2691bca50480"></script>
-  <script defer src="trip.js?v=c1463e017a89"></script>
+  <script defer src="trip.js?v=4e2d568ab02d"></script>
 </head>
 <body>
   <a class="skip-link" href="#route">Skip to the trip map</a>
@@ -47,6 +47,7 @@
     </section>
 
     <dl class="trip-stats" aria-label="Trip totals">
+      <div id="miles-stat" hidden><dd id="total-miles"></dd><dt>Miles traveled</dt></div>
       <div><dd><span id="total-visited">–</span><small> / 50</small></dd><dt>States visited</dt></div>
       <div><dd id="total-stops">–</dd><dt>Logged stops</dt></div>
       <div><dd id="total-loops">–</dd><dt>Itinerary sections</dt></div>
@@ -79,7 +80,7 @@
               <h3 id="itinerary-title">All stops</h3>
               <p id="loop-description"></p>
               <label class="sr-only" for="stop-search">Search stops</label>
-              <input type="search" id="stop-search" placeholder="Search stops or states">
+              <input type="search" id="stop-search" placeholder="Search all trips">
               <div id="stop-browser" class="stop-browser" role="group" aria-label="Browse mapped stops" hidden>
                 <button type="button" id="previous-stop" aria-label="Previous stop">← Previous</button>
                 <output id="browse-status" aria-live="polite"></output>
@@ -92,6 +93,10 @@
             </div>
           </div>
         </div>
+        <section id="trip-photos" class="trip-photos" aria-labelledby="trip-photos-title" hidden>
+          <h3 id="trip-photos-title"></h3>
+          <div id="trip-photo-list" class="trip-photo-list"></div>
+        </section>
       </div>
     </section>
 
@@ -137,8 +142,8 @@
     <div class="wrap footer-inner">
       <a class="wordmark" href="https://blackary.com/"><span class="brand-mark" aria-hidden="true">✦</span> Blackwood Road Trip</a>
       <div class="credits">
-        <a href="https://www.nps.gov/acad/learn/nature/coasts.htm">Acadia photo by Kent Miller / National Park Service</a>
-        <span aria-hidden="true">·</span>
+        <a id="acadia-credit" href="https://www.nps.gov/acad/learn/nature/coasts.htm">Acadia photo by Kent Miller / National Park Service</a>
+        <span id="photo-credit-divider" aria-hidden="true">·</span>
         <span>Location data from <a href="https://www.geonames.org/">GeoNames</a> and <a href="https://www.nps.gov/subjects/digital/nps-data-api.htm">NPS</a></span>
       </div>
     </div>
