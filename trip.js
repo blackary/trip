@@ -10,6 +10,8 @@ let tripStates;
 let visitedStates;
 let selectedLoop = "all";
 let stateFilter = "all";
+let selectedState;
+let stateTrigger;
 let displayedStops = [];
 let browseStops = [];
 let scopedStatuses;
@@ -89,17 +91,21 @@ function renderLoopButtons() {
     const button = event.target.closest("button[data-loop]");
     if (!button) return;
     const nextLoop = button.dataset.loop === "all" ? "all" : Number(button.dataset.loop);
-    if (nextLoop === selectedLoop) return;
-    selectedLoop = nextLoop;
-    ui["stop-search"].value = "";
-    updateView();
+    selectLoop(nextLoop);
   });
 }
 
-function stopDetails(stop) {
+function selectLoop(loop) {
+  if (loop === selectedLoop) return;
+  selectedLoop = loop;
+  ui["stop-search"].value = "";
+  updateView();
+}
+
+function stopDetails(stop, includeState = true) {
   return [
     stop.dateLabel,
-    stop.jurisdiction,
+    includeState ? stop.jurisdiction : null,
     statusLabels[stop.status],
     stop.offRoute ? "Off route" : "",
   ].filter(Boolean).join(" · ");
@@ -171,13 +177,18 @@ function renderStates() {
     .sort((a, b) => Number(b.visited) - Number(a.visited) || a.name.localeCompare(b.name))
     .map(({ name, visited, overnight }) => {
       const item = element("li", visited ? "visited" : "unvisited");
+      const button = element("button", "state-card");
+      button.type = "button";
+      button.dataset.state = name;
+      button.setAttribute("aria-pressed", String(name === selectedState));
       const dot = element("span", "legend-dot");
       dot.setAttribute("aria-hidden", "true");
       const details = element("span");
       const label = visited ? "Visited" : "Not visited";
       details.append(document.createTextNode(name));
       details.append(element("small", "state-label", overnight ? `${label} · Overnight logged` : label));
-      item.append(dot, details);
+      button.append(dot, details);
+      item.append(button);
       return item;
     });
   ui["state-list"].replaceChildren(...items);
@@ -185,6 +196,100 @@ function renderStates() {
   ui["state-count"].textContent = stateFilter === "overnight"
     ? "Showing states with overnight entries."
     : `${items.length} states shown`;
+}
+
+async function renderStateMap() {
+  try {
+    const paths = await fetchTripFile("state-map.json").then((response) => response.json());
+    const shapes = tripStates.map((name) => {
+      const visited = visitedStates.has(name);
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.dataset.state = name;
+      path.setAttribute("d", paths[name]);
+      path.setAttribute("class", `state-shape ${visited ? "visited" : "unvisited"}`);
+      path.setAttribute("role", "button");
+      path.setAttribute("tabindex", "0");
+      path.setAttribute("aria-label", `${name}, ${visited ? "visited" : "not visited"}`);
+      path.setAttribute("aria-pressed", String(name === selectedState));
+      const tooltip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      tooltip.textContent = name;
+      path.append(tooltip);
+      return path;
+    });
+    ui["state-map"].replaceChildren(...shapes);
+    ui["state-map-card"].hidden = false;
+  } catch (error) {
+    console.warn("Could not load the state overview map.", error);
+  }
+}
+
+function selectState(name) {
+  selectedState = name;
+  for (const control of ui.states.querySelectorAll("[data-state]")) {
+    control.setAttribute("aria-pressed", String(control.dataset.state === name));
+  }
+  ui["state-detail"].hidden = !name;
+  if (!name) return;
+
+  const title = ui["state-detail-title"];
+  title.textContent = name;
+  const stateStops = stops.filter(({ jurisdiction }) => jurisdiction === name);
+  const visit = visitedStates.has(name) ? "Visited" : "Not visited";
+  ui["state-detail-status"].textContent = stateStops.length ? visit : `${visit} · No itinerary stops listed`;
+
+  const items = stateStops.map((stop) => {
+    const item = element("li");
+    const canLocate = map && stop.latlng;
+    const row = element(canLocate ? "button" : "div", "state-stop");
+    row.append(element("strong", "", stop.name));
+    row.append(element("small", "", [loopName(stop.loop), stopDetails(stop, false)].join(" · ")));
+    if (canLocate) {
+      row.type = "button";
+      row.dataset.jumpStop = stop.id;
+    } else if (!stop.latlng) {
+      row.append(element("small", "", "Location unspecified"));
+    }
+    item.append(row);
+    return item;
+  });
+  ui["state-stop-list"].replaceChildren(...items);
+  ui["state-stop-list"].hidden = !items.length;
+  title.focus();
+}
+
+function bindStateExplorer() {
+  ui.states.addEventListener("click", (event) => {
+    const control = event.target.closest("[data-state]");
+    if (!control) return;
+    stateTrigger = control;
+    selectState(control.dataset.state);
+  });
+  ui["state-map"].addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const control = event.target.closest("[data-state]");
+    if (!control) return;
+    event.preventDefault();
+    stateTrigger = control;
+    selectState(control.dataset.state);
+  });
+  ui["clear-state"].addEventListener("click", () => {
+    selectState();
+    if (stateTrigger?.isConnected) stateTrigger.focus();
+    else ui["state-list"].querySelector("button")?.focus();
+  });
+  ui["state-stop-list"].addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-jump-stop]");
+    if (!button) return;
+    const stop = stops.find(({ id }) => id === button.dataset.jumpStop);
+    if (selectedLoop !== "all" && selectedLoop !== stop.loop) {
+      selectLoop(stop.loop);
+    } else if (!browseStops.some(({ id }) => id === stop.id)) {
+      ui["stop-search"].value = "";
+      renderStops();
+    }
+    showStop(stop.id);
+    ui["stop-list"].querySelector(`[data-stop="${stop.id}"]`)?.focus({ preventScroll: true });
+  });
 }
 
 function stateStyle(feature) {
@@ -257,13 +362,17 @@ function createRoute(loop) {
   const layer = L.layerGroup();
   const loopStops = stops.filter((stop) => stop.loop === loop && stop.latlng);
   const color = routeColors[loops.indexOf(loop) % routeColors.length];
-  const { connect, routeThrough = Infinity } = loopNames[loop] || {};
+  const { connect, routeThrough = Infinity, estimatedAfter = Infinity } = loopNames[loop] || {};
   const connectedStops = connect === false
     ? []
     : loopStops.filter((stop) => stop.sequence <= routeThrough && !stop.offRoute && stop.status !== "planned");
-  if (connectedStops.length > 1) {
-    L.polyline(connectedStops.map(({ latlng }) => latlng), {
-      color, weight: 2.5, opacity: .8, interactive: false,
+  const returnStart = connectedStops.findIndex((stop) => stop.sequence > estimatedAfter);
+  const recorded = returnStart < 0 ? connectedStops : connectedStops.slice(0, returnStart);
+  const estimated = returnStart < 0 ? [] : connectedStops.slice(Math.max(0, returnStart - 1));
+  for (const [section, dashArray] of [[recorded, null], [estimated, "7 6"]]) {
+    if (section.length < 2) continue;
+    L.polyline(section.map(({ latlng }) => latlng), {
+      color, weight: 2.5, opacity: .8, dashArray, interactive: false,
     }).addTo(layer);
   }
   for (const stop of loopStops) {
@@ -376,6 +485,7 @@ function updateView() {
   const countLabel = displayedStops.length === 1 ? "1 stop" : `${displayedStops.length} stops`;
   ui["loop-description"].textContent = [countLabel, loopNames[selectedLoop]?.dates, summary].filter(Boolean).join(" · ");
   ui["planned-key"].hidden = !displayedStops.some(({ status }) => status === "planned");
+  ui["estimated-key"].hidden = !displayedStops.some(({ loop }) => Number.isInteger(loopNames[loop]?.estimatedAfter));
 
   if (map) {
     map.closePopup();
@@ -437,7 +547,9 @@ async function initializeJournal() {
       stateFilter = button.dataset.status;
       renderStates();
     });
+    bindStateExplorer();
     updateView();
+    renderStateMap();
     ui["load-status"].hidden = true;
   } catch (error) {
     console.error(error);
