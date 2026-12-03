@@ -526,7 +526,9 @@ function setCoverPhoto(photo) {
 }
 
 function renderLoopPhotos() {
-  const photos = loopNames[selectedLoop]?.photos;
+  const photos = selectedLoop === "all"
+    ? loops.flatMap((loop) => loopNames[loop]?.photos || [])
+    : loopNames[selectedLoop]?.photos;
   const figures = Array.isArray(photos) ? photos.filter(isPhoto).map((photo) => {
     const figure = element("figure");
     const image = element("img");
@@ -534,11 +536,25 @@ function renderLoopPhotos() {
     image.alt = photo.alt;
     image.loading = "lazy";
     figure.append(image);
-    if (photo.caption) figure.append(element("figcaption", "", photo.caption));
+    if (photo.caption || photo.credit) {
+      const caption = element("figcaption");
+      if (photo.caption) caption.append(element("strong", "", photo.caption));
+      if (photo.credit) {
+        const hasSource = typeof photo.source === "string" && photo.source.startsWith("https://");
+        const credit = element(hasSource ? "a" : "span", "photo-credit", photo.credit);
+        if (credit.tagName === "A") credit.href = photo.source;
+        caption.append(credit);
+      }
+      figure.append(caption);
+    }
     return figure;
   }) : [];
   ui["trip-photos"].hidden = !figures.length;
-  if (figures.length) ui["trip-photos-title"].textContent = `Photos from ${loopName(selectedLoop)}`;
+  if (figures.length) {
+    ui["trip-photos-title"].textContent = selectedLoop === "all"
+      ? "Along the way"
+      : `Photos from ${loopName(selectedLoop)}`;
+  }
   ui["trip-photo-list"].replaceChildren(...figures);
 }
 

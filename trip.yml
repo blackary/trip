@@ -6,35 +6,83 @@ loops:
     name: Great Lakes
     summary: The maiden voyage through the Great Lakes and Upper Midwest.
     dates: May 16–28, 2025
+    photos:
+      - src: assets/trip/apostle-islands.webp
+        alt: Forested sandstone cliffs above Lake Superior
+        caption: Apostle Islands, Wisconsin
+        credit: National Park Service
+        source: https://www.nps.gov/places/apostle-islands-national-lakeshore.htm
   2:
     name: Appalachia
     summary: New River Gorge, the Smokies, Nashville, and Mammoth Cave.
     dates: Jun 14–26, 2025
+    photos:
+      - src: assets/trip/new-river-gorge.webp
+        alt: New River Gorge Bridge above the forested hills
+        caption: New River Gorge, West Virginia
+        credit: Dave Bieri / National Park Service
+        source: https://npgallery.nps.gov/AssetDetail/757ca940-cc97-4b58-95f7-18daabae3831
   3:
     name: Northeast
     summary: Niagara, New England, Acadia, New York City, and Washington, D.C.
     dates: Jun 30–Aug 7, 2025
+    photos:
+      - src: assets/acadia.webp
+        alt: Waves washing over the rocky Schoodic Peninsula at sunset
+        caption: Acadia National Park, Maine
+        credit: Kent Miller / National Park Service
+        source: https://www.nps.gov/acad/learn/nature/coasts.htm
   4:
     name: Northwest
     summary: The Dakotas, Yellowstone, the Pacific Northwest, and the return through Colorado.
     dates: Aug 14–Oct 9, 2025
+    photos:
+      - src: assets/trip/grand-prismatic.webp
+        alt: The bright bands of Grand Prismatic Spring from above
+        caption: Yellowstone National Park, Wyoming
+        credit: Diane Renkin / National Park Service
+        source: https://www.nps.gov/thingstodo/yell-trail-grand-prismatic-overlook.htm
   5:
     name: Pennsylvania & Virginia
     summary: The shorter October itinerary through Pennsylvania, New York, and Williamsburg.
     dates: Oct 16–Nov 3, 2025
+    photos:
+      - src: assets/trip/williamsburg.webp
+        alt: The brick Capitol building at Colonial Williamsburg
+        caption: Colonial Williamsburg, Virginia
+        credit: Carol M. Highsmith / Library of Congress
+        source: https://www.loc.gov/pictures/item/2020724444/
   6:
     name: Mid-Atlantic
     summary: The dashed line shows the estimated return from Williamsburg via the Outer Banks.
     dates: Oct 17–Nov 16, 2025
     estimatedAfter: 7
+    photos:
+      - src: assets/trip/gettysburg.webp
+        alt: An open field and wooded hills at Gettysburg
+        caption: Gettysburg, Pennsylvania
+        credit: National Park Service
+        source: https://www.nps.gov/gett/learn/photosmultimedia/little-round-top-then-and-now.htm
   7:
     name: Southwest
     summary: Through the South and Plains to the Colorado Plateau, California deserts, and Texas.
     dates: Nov 14–Dec 19, 2025
+    photos:
+      - src: assets/trip/grand-canyon.webp
+        alt: Purple and red light over the Grand Canyon under storm clouds
+        caption: Grand Canyon, Arizona
+        credit: National Park Service
+        source: https://www.nps.gov/grca/planyourvisit/photography.htm
   8:
     name: Southeast & Florida
     summary: The Gulf Coast, South Florida and the Keys, then Savannah and Charleston.
     dates: Jan 14–Feb 26, 2026
+    photos:
+      - src: assets/trip/fort-pickens.webp
+        alt: Sunset behind the masonry walls of Fort Pickens
+        caption: Fort Pickens, Florida
+        credit: National Park Service
+        source: https://www.nps.gov/guis/learn/historyculture/fort-pickens.htm
 features:
 - type: Feature
   properties:

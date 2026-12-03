@@ -25,7 +25,7 @@ Location data includes coordinates adapted from the [GeoNames US gazetteer](http
 
 ## Adding photos
 
-Place photos approved for publication under `assets/`. Add a `heroPhoto` at the top level of `trip.yml` or a `photos` list under a section. Each photo has a relative `src`, descriptive `alt` text, and an optional `caption`.
+Place photos approved for publication under `assets/`. Add a `heroPhoto` at the top level of `trip.yml` or a `photos` list under a section. Each photo has a relative `src`, descriptive `alt` text, and optional `caption`, `credit`, and `source` fields. For third-party photos, link the credited source and verify its reuse terms.
 
 ## Files
 

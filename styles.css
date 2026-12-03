@@ -102,9 +102,11 @@ button.stop-row:hover, .stop-row[aria-current="true"] { background: var(--light-
 .trip-photos { margin-top: 25px; }
 .trip-photos h3 { margin-bottom: 10px; font-size: 1.55rem; }
 .trip-photo-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 10px; }
+.trip-photo-list:has(> figure:only-child) { max-width: 690px; }
 .trip-photo-list figure { overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: var(--card); }
 .trip-photo-list img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.trip-photo-list figcaption { padding: 7px 9px; color: var(--muted); font-size: .82rem; }
+.trip-photo-list figcaption { display: grid; gap: 1px; padding: 7px 9px; color: var(--muted); font-size: .82rem; }
+.photo-credit { width: fit-content; font-size: .7rem; }
 .tracker { padding: clamp(15px, 3vw, 28px); }
 .tracker-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
 .tracker-progress { font: 500 clamp(1.25rem, 2.8vw, 1.75rem)/1.25 var(--serif); }
