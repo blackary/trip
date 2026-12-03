@@ -24,7 +24,7 @@ Location data includes coordinates adapted from the [GeoNames US gazetteer](http
 
 ## Files
 
-- `index.html` and `styles.css` define the layout.
+- `index.html` and `styles.css` define the layout. Refresh the local script and stylesheet URLs in `index.html` with the first 12 characters of each file’s SHA-256 when those files change.
 - `trip.js` loads the journal and connects the Leaflet map, itinerary, and tracker.
 - `states.js` assigns coordinates to jurisdictions using `us-states.json`.
 
