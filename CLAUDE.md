@@ -12,7 +12,7 @@ The key is visible in the JavaScript and tile requests, so use a browser key wit
 
 ## Updating the itinerary
 
-- `trip.yml` is a GeoJSON FeatureCollection written in YAML. The optional `loops` section gives each numbered loop a display name, summary and optional `dates` label. Set `connect: false` for a group of separate outings to hide the lines between those stops. Use `routeThrough` to end a route line at a specific stop number while keeping subsequent pins visible.
+- `trip.yml` is a GeoJSON FeatureCollection written in YAML. The optional `loops` section gives each numbered loop a display name, summary and optional `dates` label. Set `connect: false` for a group of separate outings to hide the lines between those stops. Use `routeThrough` to end a route line at a specific stop number while keeping subsequent pins visible. Use `estimatedAfter` to draw the leg after that stop with a dashed line.
 - Set `unvisitedStates` to the full state names omitted from the confirmed trip-wide visits. Without this field, visits come from confirmed stops in the itinerary. Overnight labels always come from the stop records.
 - Keep features in travel order within each loop. Each stop needs a `name`, a positive integer `loop`, and a `geometry` beside `properties`. A point stores coordinates as longitude, then latitude. Use `geometry: null` when the export gives no reliable location. The stop will still appear in the itinerary.
 - Set `overnight: true` for a recorded overnight stay. Ordinary stops contribute to the map and itinerary. Set `future: true` for a planned or unconfirmed stop to keep a booking or overnight suggestion unconfirmed.

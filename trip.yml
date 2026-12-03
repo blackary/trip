@@ -23,9 +23,9 @@ loops:
     dates: Oct 16–Nov 3, 2025
   6:
     name: Mid-Atlantic
-    summary: The route line ends at Williamsburg. The export leaves the order of the later stops unclear.
+    summary: The dashed line shows the estimated return from Williamsburg via the Outer Banks.
     dates: Oct 17–Nov 16, 2025
-    routeThrough: 7
+    estimatedAfter: 7
   7:
     name: Southwest
     summary: Through the South and Plains to the Colorado Plateau, California deserts, and Texas.
@@ -1468,15 +1468,6 @@ features:
     coordinates: [-76.70746, 37.2707]
 - type: Feature
   properties:
-    name: Louisville
-    loop: 6
-    state: Kentucky
-    date: '2025-11-13'
-  geometry:
-    type: Point
-    coordinates: [-85.75941, 38.25424]
-- type: Feature
-  properties:
     name: Camp Hatteras RV Resort
     loop: 6
     state: North Carolina
@@ -1485,6 +1476,25 @@ features:
   geometry:
     type: Point
     coordinates: [-75.46606, 35.57815]
+- type: Feature
+  properties:
+    name: Raleigh
+    loop: 6
+    state: North Carolina
+    date: '2025-11-13'
+    offRoute: true
+  geometry:
+    type: Point
+    coordinates: [-78.63861, 35.7721]
+- type: Feature
+  properties:
+    name: Louisville
+    loop: 6
+    state: Kentucky
+    date: '2025-11-13'
+  geometry:
+    type: Point
+    coordinates: [-85.75941, 38.25424]
 - type: Feature
   properties:
     name: Corydon
@@ -1503,16 +1513,6 @@ features:
   geometry:
     type: Point
     coordinates: [-86.996569, 38.11817]
-- type: Feature
-  properties:
-    name: Raleigh
-    loop: 6
-    state: North Carolina
-    date: '2025-11-13'
-    offRoute: true
-  geometry:
-    type: Point
-    coordinates: [-78.63861, 35.7721]
 - type: Feature
   properties:
     name: Dublin

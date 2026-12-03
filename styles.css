@@ -66,6 +66,7 @@ h1 em { color: var(--green); font-style: normal; }
 .map-footer { min-height: 45px; display: flex; align-items: center; justify-content: space-between; gap: 5px 15px; flex-wrap: wrap; padding: 9px 13px; border-top: 1px solid var(--line); color: var(--muted); }
 .legend { display: flex; flex-wrap: wrap; gap: 13px; font-size: .76rem; font-weight: 600; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend-dash { width: 17px; border-top: 2px dashed currentColor; }
 .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
 .legend-dot.visited-state { border-radius: 2px; background: #a4ba9e; }
 .legend-dot.stop { border: 2px solid var(--rust); background: #fffaf0; }

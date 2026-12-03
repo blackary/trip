@@ -257,13 +257,17 @@ function createRoute(loop) {
   const layer = L.layerGroup();
   const loopStops = stops.filter((stop) => stop.loop === loop && stop.latlng);
   const color = routeColors[loops.indexOf(loop) % routeColors.length];
-  const { connect, routeThrough = Infinity } = loopNames[loop] || {};
+  const { connect, routeThrough = Infinity, estimatedAfter = Infinity } = loopNames[loop] || {};
   const connectedStops = connect === false
     ? []
     : loopStops.filter((stop) => stop.sequence <= routeThrough && !stop.offRoute && stop.status !== "planned");
-  if (connectedStops.length > 1) {
-    L.polyline(connectedStops.map(({ latlng }) => latlng), {
-      color, weight: 2.5, opacity: .8, interactive: false,
+  const returnStart = connectedStops.findIndex((stop) => stop.sequence > estimatedAfter);
+  const recorded = returnStart < 0 ? connectedStops : connectedStops.slice(0, returnStart);
+  const estimated = returnStart < 0 ? [] : connectedStops.slice(Math.max(0, returnStart - 1));
+  for (const [section, dashArray] of [[recorded, null], [estimated, "7 6"]]) {
+    if (section.length < 2) continue;
+    L.polyline(section.map(({ latlng }) => latlng), {
+      color, weight: 2.5, opacity: .8, dashArray, interactive: false,
     }).addTo(layer);
   }
   for (const stop of loopStops) {
@@ -376,6 +380,7 @@ function updateView() {
   const countLabel = displayedStops.length === 1 ? "1 stop" : `${displayedStops.length} stops`;
   ui["loop-description"].textContent = [countLabel, loopNames[selectedLoop]?.dates, summary].filter(Boolean).join(" · ");
   ui["planned-key"].hidden = !displayedStops.some(({ status }) => status === "planned");
+  ui["estimated-key"].hidden = !displayedStops.some(({ loop }) => Number.isInteger(loopNames[loop]?.estimatedAfter));
 
   if (map) {
     map.closePopup();
