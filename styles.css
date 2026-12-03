@@ -86,6 +86,10 @@ h1 em { color: var(--green); font-style: normal; }
 .itinerary-header h3 { font-size: 1.43rem; }
 .itinerary-header p { margin: 3px 0 12px; color: var(--muted); font-size: .82rem; }
 .itinerary-header input { width: 100%; padding: 7px 10px; border: 1px solid #b8b8a9; border-radius: 4px; color: var(--ink); background: #fffdf8; font-size: .84rem; }
+.stop-browser { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.stop-browser button { padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; color: var(--green); background: var(--card); font-size: .78rem; font-weight: 700; }
+.stop-browser button:hover { border-color: var(--green); background: var(--light-green); }
+.stop-browser output { color: var(--muted); text-align: center; font-size: .75rem; }
 .itinerary-body { overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
 .stop-group { padding: 0 13px 11px; }
 .stop-group h4 { margin: 0 0 3px; padding: 12px 5px 4px; color: var(--rust); font-size: .71rem; letter-spacing: .09em; text-transform: uppercase; }
@@ -97,7 +101,6 @@ button.stop-row:hover, .stop-row[aria-current="true"] { background: var(--light-
 .stop-row small { display: block; color: var(--muted); font-size: .72rem; }
 .tracker { padding: clamp(15px, 3vw, 28px); }
 .tracker-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
-.scope { color: var(--rust); font-size: .75rem; font-weight: 700; }
 .tracker-progress { font: 500 clamp(1.25rem, 2.8vw, 1.75rem)/1.25 var(--serif); }
 .state-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .state-filters button { font-size: .76rem; }
