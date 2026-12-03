@@ -1,39 +1,88 @@
 type: FeatureCollection
+miles: 32148
 unvisitedStates: [Alaska, Hawaii]
 loops:
   1:
     name: Great Lakes
     summary: The maiden voyage through the Great Lakes and Upper Midwest.
     dates: May 16–28, 2025
+    photos:
+      - src: assets/trip/apostle-islands.webp
+        alt: Forested sandstone cliffs above Lake Superior
+        caption: Apostle Islands, Wisconsin
+        credit: National Park Service
+        source: https://www.nps.gov/places/apostle-islands-national-lakeshore.htm
   2:
     name: Appalachia
     summary: New River Gorge, the Smokies, Nashville, and Mammoth Cave.
     dates: Jun 14–26, 2025
+    photos:
+      - src: assets/trip/new-river-gorge.webp
+        alt: New River Gorge Bridge above the forested hills
+        caption: New River Gorge, West Virginia
+        credit: Dave Bieri / National Park Service
+        source: https://npgallery.nps.gov/AssetDetail/757ca940-cc97-4b58-95f7-18daabae3831
   3:
     name: Northeast
     summary: Niagara, New England, Acadia, New York City, and Washington, D.C.
     dates: Jun 30–Aug 7, 2025
+    photos:
+      - src: assets/acadia.webp
+        alt: Waves washing over the rocky Schoodic Peninsula at sunset
+        caption: Acadia National Park, Maine
+        credit: Kent Miller / National Park Service
+        source: https://www.nps.gov/acad/learn/nature/coasts.htm
   4:
     name: Northwest
     summary: The Dakotas, Yellowstone, the Pacific Northwest, and the return through Colorado.
     dates: Aug 14–Oct 9, 2025
+    photos:
+      - src: assets/trip/grand-prismatic.webp
+        alt: The bright bands of Grand Prismatic Spring from above
+        caption: Yellowstone National Park, Wyoming
+        credit: Diane Renkin / National Park Service
+        source: https://www.nps.gov/thingstodo/yell-trail-grand-prismatic-overlook.htm
   5:
     name: Pennsylvania & Virginia
     summary: The shorter October itinerary through Pennsylvania, New York, and Williamsburg.
     dates: Oct 16–Nov 3, 2025
+    photos:
+      - src: assets/trip/williamsburg.webp
+        alt: The brick Capitol building at Colonial Williamsburg
+        caption: Colonial Williamsburg, Virginia
+        credit: Carol M. Highsmith / Library of Congress
+        source: https://www.loc.gov/pictures/item/2020724444/
   6:
     name: Mid-Atlantic
     summary: The dashed line shows the estimated return from Williamsburg via the Outer Banks.
     dates: Oct 17–Nov 16, 2025
     estimatedAfter: 7
+    photos:
+      - src: assets/trip/gettysburg.webp
+        alt: An open field and wooded hills at Gettysburg
+        caption: Gettysburg, Pennsylvania
+        credit: National Park Service
+        source: https://www.nps.gov/gett/learn/photosmultimedia/little-round-top-then-and-now.htm
   7:
     name: Southwest
     summary: Through the South and Plains to the Colorado Plateau, California deserts, and Texas.
     dates: Nov 14–Dec 19, 2025
+    photos:
+      - src: assets/trip/grand-canyon.webp
+        alt: Purple and red light over the Grand Canyon under storm clouds
+        caption: Grand Canyon, Arizona
+        credit: National Park Service
+        source: https://www.nps.gov/grca/planyourvisit/photography.htm
   8:
     name: Southeast & Florida
     summary: The Gulf Coast, South Florida and the Keys, then Savannah and Charleston.
     dates: Jan 14–Feb 26, 2026
+    photos:
+      - src: assets/trip/fort-pickens.webp
+        alt: Sunset behind the masonry walls of Fort Pickens
+        caption: Fort Pickens, Florida
+        credit: National Park Service
+        source: https://www.nps.gov/guis/learn/historyculture/fort-pickens.htm
 features:
 - type: Feature
   properties:
@@ -50,27 +99,21 @@ features:
     loop: 1
     state: Michigan
     date: '2025-05-16'
+    locality: Holland
+    note: Friendly hosts and an easy spot to pull in with the RV.
   geometry:
     type: Point
     coordinates: [-86.126433, 42.681438]
 - type: Feature
   properties:
-    name: Mackinaw Mill Creek Campground
+    name: Mackinaw Mill Creek Camping
     loop: 1
     state: Michigan
     date: '2025-05-17'
+    locality: Mackinaw City
   geometry:
     type: Point
     coordinates: [-84.685631, 45.750717]
-- type: Feature
-  properties:
-    name: Big Bay State Park
-    loop: 1
-    state: Wisconsin
-    date: '2025-05-19'
-  geometry:
-    type: Point
-    coordinates: [-90.673911, 46.795144]
 - type: Feature
   properties:
     name: Apostle Islands National Lakeshore
@@ -78,15 +121,30 @@ features:
     state: Wisconsin
     date: '2025-05-19'
     offRoute: true
+    locality: Bayfield
+    note: Lake Superior and the islands off the Bayfield Peninsula.
   geometry:
     type: Point
     coordinates: [-90.660457, 46.962405]
 - type: Feature
   properties:
-    name: Rocky Top Acres
+    name: Big Bay State Park Family Campground
+    loop: 1
+    state: Wisconsin
+    date: '2025-05-20'
+    locality: La Pointe
+    note: The campground reservation began May 20.
+  geometry:
+    type: Point
+    coordinates: [-90.673911, 46.795144]
+- type: Feature
+  properties:
+    name: Rockie Top Acres
     loop: 1
     state: Minnesota
     date: '2025-05-22'
+    locality: Spring Valley
+    note: The kids helped with farm chores each day.
   geometry:
     type: Point
     coordinates: [-92.397067, 43.804426]
@@ -97,6 +155,7 @@ features:
     state: Minnesota
     date: '2025-05-22'
     offRoute: true
+    locality: Rochester
   geometry:
     type: Point
     coordinates: [-92.47657, 44.03052]
@@ -106,6 +165,7 @@ features:
     loop: 1
     state: Iowa
     date: '2025-05-26'
+    locality: Maquoketa
   geometry:
     type: Point
     coordinates: [-90.770976, 42.119841]
@@ -115,6 +175,7 @@ features:
     loop: 1
     state: Iowa
     date: '2025-05-26'
+    locality: Maquoketa
   geometry:
     type: Point
     coordinates: [-90.66444, 42.0484]
@@ -124,6 +185,7 @@ features:
     loop: 1
     state: Illinois
     date: '2025-05-27'
+    locality: Ottawa
   geometry:
     type: Point
     coordinates: [-88.83673, 41.38086]
@@ -134,6 +196,7 @@ features:
     state: Illinois
     date: '2025-05-28'
     future: true
+    locality: Wheaton
   geometry:
     type: Point
     coordinates: [-88.10701, 41.86614]
@@ -143,6 +206,7 @@ features:
     loop: 1
     state: Indiana
     date: '2025-05-28'
+    locality: West Lafayette
   geometry:
     type: Point
     coordinates: [-86.90807, 40.42587]
@@ -161,6 +225,8 @@ features:
     loop: 2
     state: Ohio
     date: '2025-06-14'
+    locality: Dayton
+    note: A farm stop near Dayton on the first leg of the trip.
   geometry:
     type: Point
     coordinates: [-84.215106, 39.83833]
@@ -182,6 +248,7 @@ features:
     loop: 2
     state: West Virginia
     date: '2025-06-15'
+    locality: Oak Hill
   geometry:
     type: Point
     coordinates: [-81.119682, 38.009785]
@@ -192,6 +259,8 @@ features:
     state: West Virginia
     date: '2025-06-16'
     offRoute: true
+    locality: Glen Jean
+    note: The New River Gorge in southern West Virginia.
   geometry:
     type: Point
     coordinates: [-80.99956, 37.868786]
@@ -201,6 +270,7 @@ features:
     loop: 2
     state: Tennessee
     date: '2025-06-17'
+    locality: Townsend
   geometry:
     type: Point
     coordinates: [-83.77131, 35.603892]
@@ -211,6 +281,8 @@ features:
     state: Tennessee
     date: '2025-06-17'
     offRoute: true
+    locality: Gatlinburg
+    note: The Tennessee side of the Smokies, near Gatlinburg.
   geometry:
     type: Point
     coordinates: [-83.508183, 35.601164]
@@ -220,6 +292,7 @@ features:
     loop: 2
     state: Tennessee
     date: '2025-06-19'
+    locality: Nashville
   geometry:
     type: Point
     coordinates: [-86.707634, 36.233875]
@@ -241,6 +314,7 @@ features:
     loop: 2
     state: Kentucky
     date: '2025-06-23'
+    locality: Mammoth Cave
   geometry:
     type: Point
     coordinates: [-86.191239, 37.246884]
@@ -251,6 +325,8 @@ features:
     state: Kentucky
     date: '2025-06-23'
     offRoute: true
+    locality: Mammoth Cave
+    note: The cave country of south-central Kentucky.
   geometry:
     type: Point
     coordinates: [-86.130902, 37.197605]
@@ -260,6 +336,7 @@ features:
     loop: 2
     state: Kentucky
     date: '2025-06-25'
+    locality: Williamstown
   geometry:
     type: Point
     coordinates: [-84.58093, 38.627911]
@@ -269,6 +346,7 @@ features:
     loop: 2
     state: Kentucky
     date: '2025-06-25'
+    locality: Georgetown
   geometry:
     type: Point
     coordinates: [-84.539362, 38.22066]
@@ -278,6 +356,7 @@ features:
     loop: 2
     state: Indiana
     date: '2025-06-26'
+    locality: West Lafayette
   geometry:
     type: Point
     coordinates: [-86.90807, 40.42587]
@@ -296,6 +375,7 @@ features:
     loop: 3
     state: Ohio
     date: '2025-06-30'
+    locality: North Royalton
   geometry:
     type: Point
     coordinates: [-81.67624, 41.2922]
@@ -306,6 +386,7 @@ features:
     state: Ohio
     date: '2025-07-01'
     offRoute: true
+    locality: Peninsula
   geometry:
     type: Point
     coordinates: [-81.571167, 41.260939]
@@ -315,6 +396,7 @@ features:
     loop: 3
     state: New York
     date: '2025-07-01'
+    locality: Grand Island
   geometry:
     type: Point
     coordinates: [-78.991598, 43.02495]
@@ -325,6 +407,7 @@ features:
     state: New York
     date: '2025-07-02'
     offRoute: true
+    locality: Niagara Falls
   geometry:
     type: Point
     coordinates: [-79.05671, 43.0945]
@@ -335,13 +418,19 @@ features:
     state: New York
     date: '2025-07-02'
     offRoute: true
-  geometry: null
+    estimatedLocation: true
+    locality: Niagara Falls area
+    note: Estimated near Niagara Falls, which was logged on the same day.
+  geometry:
+    type: Point
+    coordinates: [-79.0642, 43.0815]
 - type: Feature
   properties:
     name: Syracuse
     loop: 3
     state: New York
     date: '2025-07-03'
+    locality: Syracuse
   geometry:
     type: Point
     coordinates: [-76.14742, 43.04812]
@@ -351,6 +440,7 @@ features:
     loop: 3
     state: New York
     date: '2025-07-03'
+    locality: Lisbon
   geometry:
     type: Point
     coordinates: [-75.32105, 44.72728]
@@ -360,15 +450,20 @@ features:
     loop: 3
     state: Vermont
     date: '2025-07-08'
+    locality: Woodbury
+    approximate: true
+    note: The host’s maple syrup coffee was a highlight.
   geometry:
     type: Point
-    coordinates: [-72.41488, 44.41602]
+    coordinates: [-72.49483, 44.37589]
 - type: Feature
   properties:
     name: Goodrich's Maple Farm
     loop: 3
     state: Vermont
     date: '2025-07-09'
+    locality: Cabot
+    note: The owner took us on a tour of the maple farm.
   geometry:
     type: Point
     coordinates: [-72.258046, 44.379223]
@@ -380,6 +475,7 @@ features:
     date: '2025-07-10'
     offRoute: true
     future: true
+    locality: Bretton Woods
   geometry:
     type: Point
     coordinates: [-71.441111, 44.258056]
@@ -421,6 +517,8 @@ features:
     loop: 3
     state: Maine
     date: '2025-07-11'
+    locality: Winter Harbor
+    note: On Acadia’s Schoodic Peninsula, across Frenchman Bay from Bar Harbor.
   geometry:
     type: Point
     coordinates: [-68.066594, 44.380063]
@@ -431,6 +529,7 @@ features:
     state: Maine
     date: '2025-07-11'
     offRoute: true
+    locality: Bar Harbor
   geometry:
     type: Point
     coordinates: [-68.247501, 44.409286]
@@ -440,18 +539,22 @@ features:
     loop: 3
     state: Maine
     date: '2025-07-14'
+    locality: Southwest Harbor
+    note: On the western side of Acadia’s Mount Desert Island.
   geometry:
     type: Point
     coordinates: [-68.305992, 44.242233]
 - type: Feature
   properties:
-    name: Harold Parker State Forest
+    name: Loraine Campground at Harold Parker State Forest
     loop: 3
     state: Massachusetts
     date: '2025-07-15'
+    locality: Andover
+    note: The campground inside Harold Parker State Forest.
   geometry:
     type: Point
-    coordinates: [-71.07673, 42.616753]
+    coordinates: [-71.10028, 42.60556]
 - type: Feature
   properties:
     name: Boston
@@ -459,6 +562,7 @@ features:
     state: Massachusetts
     date: '2025-07-15'
     offRoute: true
+    locality: Boston
   geometry:
     type: Point
     coordinates: [-71.05977, 42.35843]
@@ -468,6 +572,7 @@ features:
     loop: 3
     state: Massachusetts
     date: '2025-07-19'
+    locality: Plymouth
   geometry:
     type: Point
     coordinates: [-70.625332, 41.938166]
@@ -500,6 +605,7 @@ features:
     loop: 3
     state: Rhode Island
     date: '2025-07-21'
+    locality: Newport
   geometry:
     type: Point
     coordinates: [-71.305905, 41.462154]
@@ -510,13 +616,19 @@ features:
     state: Rhode Island
     date: '2025-07-21'
     offRoute: true
-  geometry: null
+    estimatedLocation: true
+    locality: Newport
+    note: Estimated near Newport, where Marble House was logged on the same day.
+  geometry:
+    type: Point
+    coordinates: [-71.3128, 41.4901]
 - type: Feature
   properties:
     name: Cabela's
     loop: 3
     state: Connecticut
     date: '2025-07-21'
+    locality: East Hartford
   geometry:
     type: Point
     coordinates: [-72.6233, 41.7553]
@@ -526,6 +638,7 @@ features:
     loop: 3
     state: Connecticut
     date: '2025-07-22'
+    locality: Hartford
   geometry:
     type: Point
     coordinates: [-72.70138, 41.76714]
@@ -535,6 +648,7 @@ features:
     loop: 3
     state: Connecticut
     date: '2025-07-22'
+    locality: Hartford
   geometry:
     type: Point
     coordinates: [-72.700175, 41.766407]
@@ -544,6 +658,7 @@ features:
     loop: 3
     state: Connecticut
     date: '2025-07-22'
+    locality: Newington
   geometry:
     type: Point
     coordinates: [-72.731303, 41.652665]
@@ -553,6 +668,7 @@ features:
     loop: 3
     state: New York
     date: '2025-07-23'
+    locality: Rye
   geometry:
     type: Point
     coordinates: [-73.675197, 40.965154]
@@ -562,6 +678,8 @@ features:
     loop: 3
     state: New Jersey
     date: '2025-07-23'
+    locality: Jersey City
+    note: The Jersey City stop across the Hudson from lower Manhattan.
   geometry:
     type: Point
     coordinates: [-74.0439, 40.712051]
@@ -591,6 +709,7 @@ features:
     loop: 3
     state: New Jersey
     date: '2025-07-24'
+    locality: Princeton
   geometry:
     type: Point
     coordinates: [-74.656944, 40.352222]
@@ -601,6 +720,7 @@ features:
     state: Pennsylvania
     date: '2025-07-25'
     offRoute: true
+    locality: King of Prussia
   geometry:
     type: Point
     coordinates: [-75.445819, 40.10055]
@@ -622,6 +742,7 @@ features:
     state: Pennsylvania
     date: '2025-07-26'
     offRoute: true
+    locality: Philadelphia
   geometry:
     type: Point
     coordinates: [-75.16362, 39.95238]
@@ -631,18 +752,19 @@ features:
     loop: 3
     state: New Jersey
     date: '2025-07-26'
+    locality: East Greenwich Township
   geometry:
     type: Point
     coordinates: [-75.21267, 39.809525]
 - type: Feature
   properties:
-    name: Milford
+    name: Abbotts & Oak Farms
     loop: 3
     state: Delaware
     date: '2025-07-29'
-    future: true
     approximate: true
     locality: Milford
+    note: A farm stop near Milford.
   geometry:
     type: Point
     coordinates: [-75.42797, 38.91261]
@@ -652,6 +774,7 @@ features:
     loop: 3
     state: Maryland
     date: '2025-07-29'
+    locality: Baltimore
   geometry:
     type: Point
     coordinates: [-76.580442, 39.263953]
@@ -661,6 +784,7 @@ features:
     loop: 3
     state: District of Columbia
     date: '2025-07-30'
+    locality: Washington
   geometry:
     type: Point
     coordinates: [-77.036667, 38.895]
@@ -670,6 +794,7 @@ features:
     loop: 3
     state: Virginia
     date: '2025-07-30'
+    locality: Reston
   geometry:
     type: Point
     coordinates: [-77.31794, 38.96317]
@@ -680,6 +805,7 @@ features:
     state: Pennsylvania
     date: '2025-08-07'
     offRoute: true
+    locality: Gettysburg
   geometry:
     type: Point
     coordinates: [-77.2311, 39.83093]
@@ -690,6 +816,7 @@ features:
     state: Pennsylvania
     date: '2025-08-07'
     offRoute: true
+    locality: Beaver Falls
   geometry:
     type: Point
     coordinates: [-80.31923, 40.75201]
@@ -699,6 +826,7 @@ features:
     loop: 3
     state: Indiana
     date: '2025-08-07'
+    locality: West Lafayette
   geometry:
     type: Point
     coordinates: [-86.90807, 40.42587]
@@ -718,6 +846,7 @@ features:
     state: Iowa
     date: '2025-08-14'
     offRoute: true
+    locality: Maquoketa
   geometry:
     type: Point
     coordinates: [-90.78069, 42.11752]
@@ -745,12 +874,13 @@ features:
     coordinates: [-97.55035, 44.38747]
 - type: Feature
   properties:
-    name: Fluffy Fields Vineyard and Winery
+    name: Fluffy Fields Vineyard & Winery
     loop: 4
     state: North Dakota
     date: '2025-08-17'
     approximate: true
     locality: Dickinson
+    note: Friendly hosts and wine at the Dickinson vineyard.
   geometry:
     type: Point
     coordinates: [-102.78962, 46.87918]
@@ -760,6 +890,8 @@ features:
     loop: 4
     state: North Dakota
     date: '2025-08-17'
+    locality: Medora
+    note: The North Dakota badlands near Medora.
   geometry:
     type: Point
     coordinates: [-103.430008, 47.177773]
@@ -780,6 +912,7 @@ features:
     loop: 4
     state: South Dakota
     date: '2025-08-19'
+    locality: Keystone
   geometry:
     type: Point
     coordinates: [-103.452519, 43.88037]
@@ -789,6 +922,8 @@ features:
     loop: 4
     state: South Dakota
     date: '2025-08-19'
+    locality: Interior
+    note: The Badlands campground near Interior, South Dakota.
   geometry:
     type: Point
     coordinates: [-101.950161, 43.744154]
@@ -798,6 +933,7 @@ features:
     loop: 4
     state: South Dakota
     date: '2025-08-19'
+    locality: Interior
   geometry:
     type: Point
     coordinates: [-102.482942, 43.685848]
@@ -807,6 +943,7 @@ features:
     loop: 4
     state: Wyoming
     date: '2025-08-22'
+    locality: Devils Tower
   geometry:
     type: Point
     coordinates: [-104.715634, 44.590647]
@@ -840,6 +977,8 @@ features:
     date: '2025-08-23'
     approximate: true
     locality: Thermopolis
+    future: true
+    note: The booking for this stop was canceled.
   geometry:
     type: Point
     coordinates: [-108.21204, 43.64607]
@@ -849,6 +988,7 @@ features:
     loop: 4
     state: Wyoming
     date: '2025-08-24'
+    locality: Moose
   geometry:
     type: Point
     coordinates: [-110.705467, 43.818536]
@@ -858,6 +998,7 @@ features:
     loop: 4
     state: Wyoming
     date: '2025-08-24'
+    locality: Moose
   geometry:
     type: Point
     coordinates: [-110.665884, 43.615908]
@@ -870,12 +1011,13 @@ features:
     offRoute: true
     note: We visited Old Faithful, Grand Prismatic Spring, Fairy Falls, Porcelain Basin, Lamar Valley, and the Grand
       Canyon of the Yellowstone.
+    locality: Mammoth
   geometry:
     type: Point
     coordinates: [-110.82863, 44.45967]
 - type: Feature
   properties:
-    name: Yellowstone Hot Springs Resort
+    name: Yellowstone Hot Springs Resort RV & Campground
     loop: 4
     state: Montana
     date: '2025-08-27'
@@ -901,18 +1043,10 @@ features:
     loop: 4
     state: Montana
     date: '2025-09-01'
+    locality: West Glacier
   geometry:
     type: Point
     coordinates: [-113.800931, 48.684147]
-- type: Feature
-  properties:
-    name: Lost Johnny Point Campground
-    loop: 4
-    state: Montana
-    date: '2025-09-01'
-  geometry:
-    type: Point
-    coordinates: [-113.96373, 48.31024]
 - type: Feature
   properties:
     name: Walmart
@@ -926,12 +1060,24 @@ features:
     coordinates: [-114.16317, 47.69355]
 - type: Feature
   properties:
+    name: Lost Johnny Point Campground
+    loop: 4
+    state: Montana
+    date: '2025-09-03'
+    locality: Hungry Horse
+    note: On Hungry Horse Reservoir. The revised reservation began September 3.
+  geometry:
+    type: Point
+    coordinates: [-113.96373, 48.31024]
+- type: Feature
+  properties:
     name: Coeur d'Alene
     loop: 4
     state: Idaho
     date: '2025-09-05'
     offRoute: true
     future: true
+    locality: Coeur d'Alene
   geometry:
     type: Point
     coordinates: [-116.78047, 47.67768]
@@ -958,6 +1104,7 @@ features:
     future: true
     approximate: true
     locality: Winthrop
+    note: The booking for this stop was canceled.
   geometry:
     type: Point
     coordinates: [-120.1862, 48.47792]
@@ -969,6 +1116,7 @@ features:
     date: '2025-09-08'
     offRoute: true
     future: true
+    locality: Port Angeles
   geometry:
     type: Point
     coordinates: [-123.86242, 47.97009]
@@ -978,6 +1126,7 @@ features:
     loop: 4
     state: Washington
     date: '2025-09-09'
+    locality: Sedro-Woolley
   geometry:
     type: Point
     coordinates: [-121.206942, 48.711718]
@@ -989,17 +1138,19 @@ features:
     date: '2025-09-10'
     offRoute: true
     note: We visited the Queets and Quinault area on the park's southwest side.
+    locality: Port Angeles
   geometry:
     type: Point
     coordinates: [-123.820854, 47.504959]
 - type: Feature
   properties:
-    name: Forks area
+    name: Camp Clearwater
     loop: 4
     state: Washington
     date: '2025-09-10'
     approximate: true
     locality: Forks
+    note: A campsite in the Forks area while exploring the Olympic Peninsula.
   geometry:
     type: Point
     coordinates: [-124.38549, 47.95036]
@@ -1010,12 +1161,13 @@ features:
     state: Washington
     date: '2025-09-12'
     offRoute: true
+    locality: Ashford
   geometry:
     type: Point
     coordinates: [-121.704388, 46.860754]
 - type: Feature
   properties:
-    name: Packwood area
+    name: Private RV parking near Mount Rainier
     loop: 4
     state: Washington
     date: '2025-09-12'
@@ -1049,31 +1201,33 @@ features:
     coordinates: [-124.05345, 44.63678]
 - type: Feature
   properties:
-    name: Monmouth area
+    name: Ankeny Hill Getaway
     loop: 4
     state: Oregon
     date: '2025-09-13'
-    future: true
     approximate: true
-    locality: Monmouth
+    locality: Salem area
+    note: A scenic spot with easy RV parking. The pin shows the Salem area.
   geometry:
     type: Point
-    coordinates: [-123.23399, 44.84845]
+    coordinates: [-123.0351, 44.9429]
 - type: Feature
   properties:
     name: Crater Lake National Park
     loop: 4
     state: Oregon
     date: '2025-09-14'
+    note: The lake inside the caldera of Mount Mazama.
   geometry:
     type: Point
     coordinates: [-122.133841, 42.940659]
 - type: Feature
   properties:
-    name: Lemolo Lake / Crater Lake North KOA
+    name: Lemolo Lake / Crater Lake North KOA Holiday
     loop: 4
     state: Oregon
     date: '2025-09-14'
+    locality: Idleyld Park
   geometry:
     type: Point
     coordinates: [-122.197202, 43.319521]
@@ -1083,12 +1237,13 @@ features:
     loop: 4
     state: California
     date: '2025-09-16'
+    locality: Crescent City
   geometry:
     type: Point
     coordinates: [-124.031813, 41.372373]
 - type: Feature
   properties:
-    name: Chinook RV Park
+    name: Chinook RV Resort
     loop: 4
     state: California
     date: '2025-09-16'
@@ -1103,6 +1258,7 @@ features:
     loop: 4
     state: California
     date: '2025-09-18'
+    locality: Sausalito
   geometry:
     type: Point
     coordinates: [-122.4835, 37.8285]
@@ -1123,6 +1279,7 @@ features:
     state: California
     date: '2025-09-18'
     offRoute: true
+    locality: San Francisco
   geometry:
     type: Point
     coordinates: [-122.41942, 37.77493]
@@ -1145,6 +1302,7 @@ features:
     loop: 4
     state: California
     date: '2025-09-18'
+    locality: Monterey
   geometry:
     type: Point
     coordinates: [-121.90134, 36.61829]
@@ -1186,6 +1344,7 @@ features:
     loop: 4
     state: Nevada
     date: '2025-09-29'
+    locality: Baker
   geometry:
     type: Point
     coordinates: [-114.257978, 38.946174]
@@ -1213,10 +1372,22 @@ features:
     coordinates: [-107.78312, 39.5347]
 - type: Feature
   properties:
+    name: Grand Lake / Rocky Mountain National Park KOA Journey
+    loop: 4
+    state: Colorado
+    date: '2025-09-30'
+    locality: Grand Lake
+    note: At the western approach to Rocky Mountain National Park.
+  geometry:
+    type: Point
+    coordinates: [-105.83977, 40.25572]
+- type: Feature
+  properties:
     name: Rocky Mountain National Park
     loop: 4
     state: Colorado
     date: '2025-10-01'
+    locality: Estes Park
   geometry:
     type: Point
     coordinates: [-105.697288, 40.355692]
@@ -1237,6 +1408,7 @@ features:
     loop: 4
     state: Colorado
     date: '2025-10-01'
+    locality: Colorado Springs
   geometry:
     type: Point
     coordinates: [-104.82136, 38.83388]
@@ -1257,6 +1429,7 @@ features:
     loop: 4
     state: Kansas
     date: '2025-10-06'
+    locality: Quinter
   geometry:
     type: Point
     coordinates: [-100.23236, 39.06945]
@@ -1289,6 +1462,7 @@ features:
     loop: 4
     state: Missouri
     date: '2025-10-08'
+    locality: St. Louis
   geometry:
     type: Point
     coordinates: [-90.24925, 38.63162]
@@ -1298,9 +1472,9 @@ features:
     loop: 4
     state: Illinois
     date: '2025-10-08'
-    future: true
     approximate: true
     locality: Sauget
+    note: An RV stop at the Gateway Grizzlies ballpark.
   geometry:
     type: Point
     coordinates: [-90.18483, 38.59644]
@@ -1310,6 +1484,7 @@ features:
     loop: 4
     state: Indiana
     date: '2025-10-09'
+    locality: West Lafayette
   geometry:
     type: Point
     coordinates: [-86.90807, 40.42587]
@@ -1339,17 +1514,20 @@ features:
     loop: 5
     state: Pennsylvania
     date: '2025-10-17'
+    locality: Beaver Falls
+    visitId: october-beaver-falls
   geometry:
     type: Point
     coordinates: [-80.31923, 40.75201]
 - type: Feature
   properties:
-    name: Watkins Glen KOA
+    name: Watkins Glen / Corning KOA Resort
     loop: 5
     state: New York
     date: '2025-10-18'
     approximate: true
     locality: Watkins Glen
+    visitId: october-watkins-glen
   geometry:
     type: Point
     coordinates: [-76.87329, 42.38063]
@@ -1388,17 +1566,20 @@ features:
     loop: 6
     state: Pennsylvania
     date: '2025-10-17'
+    locality: Beaver Falls
+    visitId: october-beaver-falls
   geometry:
     type: Point
     coordinates: [-80.31923, 40.75201]
 - type: Feature
   properties:
-    name: Watkins Glen KOA
+    name: Watkins Glen / Corning KOA Resort
     loop: 6
     state: New York
     date: '2025-10-18'
     approximate: true
     locality: Watkins Glen
+    visitId: october-watkins-glen
   geometry:
     type: Point
     coordinates: [-76.87329, 42.38063]
@@ -1408,6 +1589,7 @@ features:
     loop: 6
     state: Pennsylvania
     date: '2025-10-24'
+    locality: Hershey
   geometry:
     type: Point
     coordinates: [-76.65025, 40.28592]
@@ -1417,6 +1599,7 @@ features:
     loop: 6
     state: Pennsylvania
     date: '2025-10-25'
+    locality: Gettysburg
   geometry:
     type: Point
     coordinates: [-77.2311, 39.83093]
@@ -1426,13 +1609,19 @@ features:
     loop: 6
     state: Maryland
     date: '2025-10-26'
-  geometry: null
+    estimatedLocation: true
+    locality: Frederick area
+    note: Estimated near Frederick, between the recorded Gettysburg and Williamsburg stops.
+  geometry:
+    type: Point
+    coordinates: [-77.4105, 39.4143]
 - type: Feature
   properties:
     name: Williamsburg
     loop: 6
     state: Virginia
     date: '2025-10-26'
+    locality: Williamsburg
   geometry:
     type: Point
     coordinates: [-76.70746, 37.2707]
@@ -1442,6 +1631,8 @@ features:
     loop: 6
     state: North Carolina
     date: '2025-11-13'
+    locality: Rodanthe
+    note: The Outer Banks stop on the estimated return leg from Williamsburg.
   geometry:
     type: Point
     coordinates: [-75.46606, 35.57815]
@@ -1452,6 +1643,7 @@ features:
     state: North Carolina
     date: '2025-11-13'
     offRoute: true
+    locality: Raleigh
   geometry:
     type: Point
     coordinates: [-78.63861, 35.7721]
@@ -1470,6 +1662,7 @@ features:
     loop: 6
     state: Indiana
     date: '2025-11-13'
+    locality: Corydon
   geometry:
     type: Point
     coordinates: [-86.12192, 38.21201]
@@ -1479,6 +1672,7 @@ features:
     loop: 6
     state: Indiana
     date: '2025-11-13'
+    locality: Lincoln City
   geometry:
     type: Point
     coordinates: [-86.996569, 38.11817]
@@ -1488,6 +1682,7 @@ features:
     loop: 6
     state: Ohio
     date: '2025-11-13'
+    locality: Dublin
   geometry:
     type: Point
     coordinates: [-83.11408, 40.09923]
@@ -1517,6 +1712,7 @@ features:
     date: '2025-11-14'
     approximate: true
     locality: Plain City
+    note: The breakfast buffet was a highlight.
   geometry:
     type: Point
     coordinates: [-83.26742, 40.10756]
@@ -1526,6 +1722,7 @@ features:
     loop: 7
     state: Ohio
     date: '2025-11-14'
+    locality: Dublin
   geometry:
     type: Point
     coordinates: [-83.11408, 40.09923]
@@ -1566,6 +1763,7 @@ features:
     loop: 7
     state: Mississippi
     date: '2025-11-17'
+    locality: Tupelo
   geometry:
     type: Point
     coordinates: [-88.709616, 34.329895]
@@ -1586,9 +1784,9 @@ features:
     loop: 7
     state: Louisiana
     date: '2025-11-17'
-    future: true
     approximate: true
     locality: Slidell
+    note: A quiet spot in Slidell and a base for visiting New Orleans.
   geometry:
     type: Point
     coordinates: [-89.78117, 30.27519]
@@ -1609,6 +1807,7 @@ features:
     loop: 7
     state: Louisiana
     date: '2025-11-18'
+    locality: New Orleans
   geometry:
     type: Point
     coordinates: [-90.07507, 29.95465]
@@ -1618,6 +1817,8 @@ features:
     loop: 7
     state: Arkansas
     date: '2025-11-19'
+    locality: Hot Springs
+    note: Inside Hot Springs National Park.
   geometry:
     type: Point
     coordinates: [-93.036041, 34.524357]
@@ -1627,6 +1828,7 @@ features:
     loop: 7
     state: Arkansas
     date: '2025-11-19'
+    locality: Hot Springs
   geometry:
     type: Point
     coordinates: [-93.063329, 34.524144]
@@ -1647,6 +1849,7 @@ features:
     loop: 7
     state: Missouri
     date: '2025-11-22'
+    locality: Branson
   geometry:
     type: Point
     coordinates: [-93.21851, 36.64367]
@@ -1658,6 +1861,7 @@ features:
     date: '2025-11-23'
     approximate: true
     locality: Oklahoma City
+    note: Three nights with friendly hosts and their animals.
   geometry:
     type: Point
     coordinates: [-97.51643, 35.46756]
@@ -1714,6 +1918,7 @@ features:
     date: '2025-11-28'
     approximate: true
     locality: Iowa City
+    note: A roomy parking lot in Iowa City. We headed out early the next morning.
   geometry:
     type: Point
     coordinates: [-91.53017, 41.66113]
@@ -1756,6 +1961,8 @@ features:
     loop: 7
     state: Colorado
     date: '2025-12-01'
+    locality: Mosca
+    note: Dunes at the foot of Colorado’s Sangre de Cristo Mountains.
   geometry:
     type: Point
     coordinates: [-105.591957, 37.792568]
@@ -1785,6 +1992,7 @@ features:
     loop: 7
     state: Arizona
     date: '2025-12-02'
+    locality: Grand Canyon Village
   geometry:
     type: Point
     coordinates: [-112.121516, 36.000117]
@@ -1794,6 +2002,7 @@ features:
     loop: 7
     state: Arizona
     date: '2025-12-02'
+    locality: Grand Canyon South Rim
   geometry:
     type: Point
     coordinates: [-112.115001, 36.052812]
@@ -1823,12 +2032,13 @@ features:
     loop: 7
     state: Utah
     date: '2025-12-05'
+    locality: Springdale
   geometry:
     type: Point
     coordinates: [-113.026514, 37.298393]
 - type: Feature
   properties:
-    name: Hurricane area
+    name: The Farm
     loop: 7
     state: Utah
     date: '2025-12-05'
@@ -1854,6 +2064,7 @@ features:
     loop: 7
     state: Nevada
     date: '2025-12-06'
+    locality: Las Vegas
   geometry:
     type: Point
     coordinates: [-115.13722, 36.17497]
@@ -1863,6 +2074,7 @@ features:
     loop: 7
     state: California
     date: '2025-12-07'
+    locality: Furnace Creek
   geometry:
     type: Point
     coordinates: [-116.868158, 36.465754]
@@ -1872,12 +2084,13 @@ features:
     loop: 7
     state: California
     date: '2025-12-08'
+    locality: Furnace Creek
   geometry:
     type: Point
     coordinates: [-117.134395, 36.487537]
 - type: Feature
   properties:
-    name: Twentynine Palms area
+    name: Wonder Why
     loop: 7
     state: California
     date: '2025-12-09'
@@ -1892,6 +2105,7 @@ features:
     loop: 7
     state: California
     date: '2025-12-09'
+    locality: Joshua Tree
   geometry:
     type: Point
     coordinates: [-115.839812, 33.914185]
@@ -1901,6 +2115,7 @@ features:
     loop: 7
     state: Arizona
     date: '2025-12-10'
+    locality: Tucson
   geometry:
     type: Point
     coordinates: [-111.1979, 32.2577]
@@ -1922,6 +2137,8 @@ features:
     loop: 7
     state: New Mexico
     date: '2025-12-12'
+    locality: Alamogordo
+    note: The gypsum dunes of New Mexico’s Tularosa Basin.
   geometry:
     type: Point
     coordinates: [-106.333346, 32.779079]
@@ -1933,6 +2150,8 @@ features:
     date: '2025-12-12'
     approximate: true
     locality: Alamogordo
+    future: true
+    note: The booking for this stop was canceled.
   geometry:
     type: Point
     coordinates: [-105.96027, 32.89953]
@@ -1942,6 +2161,7 @@ features:
     loop: 7
     state: New Mexico
     date: '2025-12-13'
+    locality: Carlsbad
   geometry:
     type: Point
     coordinates: [-104.552969, 32.140895]
@@ -1962,12 +2182,13 @@ features:
     loop: 7
     state: Texas
     date: '2025-12-14'
+    locality: San Antonio
   geometry:
     type: Point
     coordinates: [-98.49363, 29.42412]
 - type: Feature
   properties:
-    name: San Antonio KOA
+    name: San Antonio / Alamo KOA Holiday
     loop: 7
     state: Texas
     date: '2025-12-14'
@@ -1982,6 +2203,7 @@ features:
     loop: 7
     state: Texas
     date: '2025-12-16'
+    locality: Waco
   geometry:
     type: Point
     coordinates: [-97.14667, 31.54933]
@@ -1991,6 +2213,7 @@ features:
     loop: 7
     state: Texas
     date: '2025-12-16'
+    locality: Dallas
   geometry:
     type: Point
     coordinates: [-96.80667, 32.78306]
@@ -2000,6 +2223,7 @@ features:
     loop: 7
     state: Texas
     date: '2025-12-16'
+    locality: Grand Prairie
   geometry:
     type: Point
     coordinates: [-96.99778, 32.74596]
@@ -2011,6 +2235,7 @@ features:
     date: '2025-12-16'
     approximate: true
     locality: Grand Prairie
+    note: The Grand Prairie attraction also hosted our RV.
   geometry:
     type: Point
     coordinates: [-96.99778, 32.74596]
@@ -2049,26 +2274,29 @@ features:
     loop: 8
     state: Alabama
     date: '2026-01-14'
-  geometry:
-    type: Point
-    coordinates: [-86.58594, 34.7304]
-- type: Feature
-  properties:
-    name: Piper And Leaf Tea
-    loop: 8
-    state: Alabama
-    date: '2026-01-15'
-    approximate: true
     locality: Huntsville
   geometry:
     type: Point
     coordinates: [-86.58594, 34.7304]
 - type: Feature
   properties:
+    name: Piper and Leaf Tea Co.
+    loop: 8
+    state: Alabama
+    date: '2026-01-15'
+    approximate: true
+    locality: Lacey’s Spring
+    note: Easy RV parking and good coffee at the tea farm south of Huntsville.
+  geometry:
+    type: Point
+    coordinates: [-86.60416, 34.53426]
+- type: Feature
+  properties:
     name: Pensacola
     loop: 8
     state: Florida
     date: '2026-01-16'
+    locality: Pensacola
   geometry:
     type: Point
     coordinates: [-87.21691, 30.42131]
@@ -2078,6 +2306,8 @@ features:
     loop: 8
     state: Florida
     date: '2026-01-16'
+    locality: Pensacola Beach
+    note: On Santa Rosa Island in Gulf Islands National Seashore.
   geometry:
     type: Point
     coordinates: [-87.275973, 30.323208]
@@ -2087,6 +2317,7 @@ features:
     loop: 8
     state: Florida
     date: '2026-01-21'
+    locality: Seaside
   geometry:
     type: Point
     coordinates: [-86.1384, 30.321]
@@ -2127,12 +2358,13 @@ features:
     loop: 8
     state: Florida
     date: '2026-01-29'
+    locality: Fort Myers
   geometry:
     type: Point
     coordinates: [-81.84059, 26.62168]
 - type: Feature
   properties:
-    name: Alva area
+    name: Equestrian Retreat (Palm Paradise)
     loop: 8
     state: Florida
     date: '2026-01-29'
@@ -2147,6 +2379,7 @@ features:
     loop: 8
     state: Florida
     date: '2026-02-02'
+    locality: Homestead
   geometry:
     type: Point
     coordinates: [-80.882003, 25.372942]
@@ -2156,12 +2389,13 @@ features:
     loop: 8
     state: Florida
     date: '2026-02-02'
+    locality: Key West
   geometry:
     type: Point
     coordinates: [-81.78163, 24.55524]
 - type: Feature
   properties:
-    name: Miami area
+    name: New Life Sanctuary
     loop: 8
     state: Florida
     date: '2026-02-02'
@@ -2176,6 +2410,8 @@ features:
     loop: 8
     state: Florida
     date: '2026-02-03'
+    locality: Homestead
+    note: The bay, islands, and reefs south of Miami.
   geometry:
     type: Point
     coordinates: [-80.210239, 25.490587]
@@ -2196,12 +2432,13 @@ features:
     loop: 8
     state: Florida
     date: '2026-02-06'
+    locality: Jupiter
   geometry:
     type: Point
     coordinates: [-80.09421, 26.93422]
 - type: Feature
   properties:
-    name: Fort Pierce Downtown KOA
+    name: Fort Pierce Downtown KOA Journey
     loop: 8
     state: Florida
     date: '2026-02-06'
@@ -2227,13 +2464,19 @@ features:
     loop: 8
     state: Florida
     date: '2026-02-09'
-  geometry: null
+    estimatedLocation: true
+    locality: Vero Beach
+    note: Estimated at the Vero Beach store, near the other stop logged that day.
+  geometry:
+    type: Point
+    coordinates: [-80.4481, 27.6364]
 - type: Feature
   properties:
     name: Orlando
     loop: 8
     state: Florida
     date: '2026-02-10'
+    locality: Orlando
   geometry:
     type: Point
     coordinates: [-81.37924, 28.53834]
@@ -2243,22 +2486,40 @@ features:
     loop: 8
     state: Florida
     date: '2026-02-10'
+    locality: Bay Lake
   geometry:
     type: Point
     coordinates: [-81.58257, 28.41167]
+- type: Feature
+  properties:
+    name: The Campsites at Disney’s Fort Wilderness Resort
+    loop: 8
+    state: Florida
+    date: '2026-02-10'
+    locality: Lake Buena Vista
+    note: Our campground for the Walt Disney World visit.
+  geometry:
+    type: Point
+    coordinates: [-81.55989, 28.41027]
 - type: Feature
   properties:
     name: Florida
     loop: 8
     state: Florida
     date: '2026-02-13'
-  geometry: null
+    estimatedLocation: true
+    locality: St. Augustine area
+    note: Estimated near St. Augustine, the next recorded stop.
+  geometry:
+    type: Point
+    coordinates: [-81.3193, 29.9008]
 - type: Feature
   properties:
     name: St. Augustine
     loop: 8
     state: Florida
     date: '2026-02-14'
+    locality: St. Augustine
   geometry:
     type: Point
     coordinates: [-81.31452, 29.89469]
@@ -2268,6 +2529,7 @@ features:
     loop: 8
     state: Georgia
     date: '2026-02-16'
+    locality: Savannah
   geometry:
     type: Point
     coordinates: [-81.09983, 32.08354]
@@ -2277,7 +2539,6 @@ features:
     loop: 8
     state: Georgia
     date: '2026-02-16'
-    future: true
     approximate: true
     locality: Thunderbolt
   geometry:
@@ -2289,12 +2550,13 @@ features:
     loop: 8
     state: South Carolina
     date: '2026-02-17'
+    locality: Charleston
   geometry:
     type: Point
     coordinates: [-79.93275, 32.77632]
 - type: Feature
   properties:
-    name: James Island County Park Campground
+    name: The Campground at James Island County Park
     loop: 8
     state: South Carolina
     date: '2026-02-17'
@@ -2309,6 +2571,7 @@ features:
     loop: 8
     state: South Carolina
     date: '2026-02-24'
+    locality: Hopkins
   geometry:
     type: Point
     coordinates: [-80.748678, 33.791875]
@@ -2318,16 +2581,16 @@ features:
     loop: 8
     state: North Carolina
     date: '2026-02-24'
+    locality: Charlotte
   geometry:
     type: Point
     coordinates: [-80.84313, 35.22709]
 - type: Feature
   properties:
-    name: Charlotte area
+    name: River Relaxation
     loop: 8
     state: North Carolina
     date: '2026-02-24'
-    future: true
     approximate: true
     locality: Charlotte
   geometry:
@@ -2338,7 +2601,12 @@ features:
     name: Columbus
     loop: 8
     date: '2026-02-25'
-  geometry: null
+    estimatedLocation: true
+    state: Indiana
+    note: Estimated as Columbus, Indiana, on the return toward West Lafayette.
+  geometry:
+    type: Point
+    coordinates: [-85.9214, 39.2014]
 - type: Feature
   properties:
     name: West Lafayette
