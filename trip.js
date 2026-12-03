@@ -21,7 +21,7 @@ const markers = new Map();
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const routeColors = ["#34604f", "#a2543c", "#4c6888", "#795477", "#968243", "#64763a"];
 const stopDateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short", day: "numeric", timeZone: "UTC",
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });
 
 function element(tag, className, text) {
@@ -51,7 +51,7 @@ function loadStops(features) {
       || !Number.isInteger(properties.loop) || properties.loop < 1) {
       throw new Error(`Invalid trip stop at row ${index + 1}.`);
     }
-    const { name, loop, future, note, state, date, offRoute, approximate, locality } = properties;
+    const { name, loop, future, note, state, date, offRoute, locality } = properties;
     const sequence = (sequences.get(loop) || 0) + 1;
     sequences.set(loop, sequence);
     return {
@@ -61,11 +61,11 @@ function loadStops(features) {
       sequence,
       latlng: validPoint ? [coordinates[1], coordinates[0]] : null,
       jurisdiction: stateNames.has(state) ? state : validPoint ? findJurisdiction(coordinates, jurisdictions) : undefined,
+      date,
       dateLabel: date && Number.isFinite(Date.parse(date)) ? stopDateFormat.format(new Date(date)) : "",
       offRoute,
-      approximate,
       locality,
-      status: future === true ? "planned" : "stop",
+      future: future === true,
       note,
     };
   });
@@ -101,13 +101,13 @@ function selectLoop(loop) {
   updateView();
 }
 
-function stopDetails(stop, includeState = true) {
-  return [
-    stop.dateLabel,
-    includeState ? stop.jurisdiction : null,
-    statusLabels[stop.status],
-    stop.offRoute ? "Off route" : "",
-  ].filter(Boolean).join(" · ");
+function appendStopLabel(container, stop) {
+  container.append(element("strong", "", stop.name));
+  if (stop.dateLabel) {
+    const date = element("time", "", stop.dateLabel);
+    date.dateTime = stop.date;
+    container.append(date);
+  }
 }
 
 function createStopRow(stop) {
@@ -118,14 +118,7 @@ function createStopRow(stop) {
     row.dataset.stop = stop.id;
     row.setAttribute("aria-current", String(stop.id === selectedStop));
   }
-  const sequence = element("span", "sequence", String(stop.sequence).padStart(2, "0"));
-  sequence.setAttribute("aria-hidden", "true");
-  const details = element("span");
-  details.append(element("strong", "", stop.name));
-  details.append(element("small", "", stopDetails(stop)));
-  if (stop.note) details.append(element("small", "", stop.note));
-  if (!stop.latlng) details.append(element("small", "", "Location unspecified"));
-  row.append(sequence, details);
+  appendStopLabel(row, stop);
   const item = element("li");
   item.append(row);
   return item;
@@ -134,7 +127,7 @@ function createStopRow(stop) {
 function renderStops() {
   const query = ui["stop-search"].value.trim().toLocaleLowerCase();
   const results = displayedStops.filter((stop) =>
-    [stop.name, stop.jurisdiction, stop.locality, stop.note, stopDetails(stop)]
+    [stop.name, stop.jurisdiction, stop.locality, stop.note, stop.date, stop.dateLabel]
       .some((value) => value?.toLocaleLowerCase().includes(query)),
   );
   browseStops = results.filter(({ latlng }) => latlng);
@@ -236,13 +229,10 @@ function selectState(name) {
     const item = element("li");
     const canLocate = map && stop.latlng;
     const row = element(canLocate ? "button" : "div", "state-stop");
-    row.append(element("strong", "", stop.name));
-    row.append(element("small", "", [loopName(stop.loop), stopDetails(stop, false)].join(" · ")));
+    appendStopLabel(row, stop);
     if (canLocate) {
       row.type = "button";
       row.dataset.jumpStop = stop.id;
-    } else if (!stop.latlng) {
-      row.append(element("small", "", "Location unspecified"));
     }
     item.append(row);
     return item;
@@ -360,7 +350,7 @@ function createRoute(loop) {
   const { connect, routeThrough = Infinity, estimatedAfter = Infinity } = loopNames[loop] || {};
   const connectedStops = connect === false
     ? []
-    : loopStops.filter((stop) => stop.sequence <= routeThrough && !stop.offRoute && stop.status !== "planned");
+    : loopStops.filter((stop) => stop.sequence <= routeThrough && !stop.offRoute && !stop.future);
   const returnStart = connectedStops.findIndex((stop) => stop.sequence > estimatedAfter);
   const recorded = returnStart < 0 ? connectedStops : connectedStops.slice(0, returnStart);
   const estimated = returnStart < 0 ? [] : connectedStops.slice(Math.max(0, returnStart - 1));
@@ -373,7 +363,7 @@ function createRoute(loop) {
   for (const stop of loopStops) {
     const marker = L.marker(stop.latlng, {
       icon: L.divIcon({
-        className: `map-pin ${stop.status}`,
+        className: "map-pin",
         html: String(stop.sequence),
         iconSize: [24, 24],
         iconAnchor: [12, 12],
@@ -382,10 +372,7 @@ function createRoute(loop) {
       title: stop.name,
     });
     const popup = element("div", "map-popup");
-    popup.append(element("strong", "", stop.name));
-    popup.append(element("span", "", [loopName(stop.loop), stopDetails(stop)].join(" · ")));
-    if (stop.approximate) popup.append(element("span", "", `Approximate pin near ${stop.locality}`));
-    if (stop.note) popup.append(element("span", "", stop.note));
+    appendStopLabel(popup, stop);
     marker.bindPopup(popup);
     marker.on("add", () => marker.getElement().setAttribute("aria-label", stop.name));
     marker.on("popupopen", () => {
@@ -476,7 +463,6 @@ function updateView() {
     : loopNames[selectedLoop]?.summary || "";
   const countLabel = displayedStops.length === 1 ? "1 stop" : `${displayedStops.length} stops`;
   ui["loop-description"].textContent = [countLabel, loopNames[selectedLoop]?.dates, summary].filter(Boolean).join(" · ");
-  ui["planned-key"].hidden = !displayedStops.some(({ status }) => status === "planned");
   ui["estimated-key"].hidden = !displayedStops.some(({ loop }) => Number.isInteger(loopNames[loop]?.estimatedAfter));
 
   if (map) {
@@ -508,7 +494,7 @@ async function initializeJournal() {
     loops = [...new Set(stops.map(({ loop }) => loop))].sort((a, b) => a - b);
     tripStates = jurisdictions.map(({ properties }) => properties.name).filter((name) => !nonStates.has(name));
     const statesWithStops = new Set(stops
-      .filter(({ status }) => status === "stop")
+      .filter(({ future }) => !future)
       .map(({ jurisdiction }) => jurisdiction));
     const unvisited = Array.isArray(trip.unvisitedStates) ? new Set(trip.unvisitedStates) : null;
     visitedStates = new Set(tripStates.filter((name) => unvisited

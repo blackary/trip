@@ -166,7 +166,7 @@ features:
     coordinates: [-84.215106, 39.83833]
 - type: Feature
   properties:
-    name: Dayton area visit
+    name: Dayton
     loop: 2
     state: Ohio
     date: '2025-06-14'
@@ -225,7 +225,7 @@ features:
     coordinates: [-86.707634, 36.233875]
 - type: Feature
   properties:
-    name: Nashville event
+    name: Nashville
     loop: 2
     state: Tennessee
     date: '2025-06-21'
@@ -473,7 +473,7 @@ features:
     coordinates: [-70.625332, 41.938166]
 - type: Feature
   properties:
-    name: Plymouth church stop
+    name: Plymouth
     loop: 3
     state: Massachusetts
     date: '2025-07-20'
@@ -485,7 +485,7 @@ features:
     coordinates: [-70.66726, 41.95844]
 - type: Feature
   properties:
-    name: Harvest Hosts stay, Middletown
+    name: Middletown
     loop: 3
     state: Rhode Island
     date: '2025-07-20'
@@ -636,7 +636,7 @@ features:
     coordinates: [-75.21267, 39.809525]
 - type: Feature
   properties:
-    name: Harvest Hosts request, Milford
+    name: Milford
     loop: 3
     state: Delaware
     date: '2025-07-29'
@@ -994,7 +994,7 @@ features:
     coordinates: [-123.820854, 47.504959]
 - type: Feature
   properties:
-    name: Hipcamp stay, Forks area
+    name: Forks area
     loop: 4
     state: Washington
     date: '2025-09-10'
@@ -1015,7 +1015,7 @@ features:
     coordinates: [-121.704388, 46.860754]
 - type: Feature
   properties:
-    name: Hipcamp stay, Packwood area
+    name: Packwood area
     loop: 4
     state: Washington
     date: '2025-09-12'
@@ -1049,7 +1049,7 @@ features:
     coordinates: [-124.05345, 44.63678]
 - type: Feature
   properties:
-    name: Harvest Hosts request, Monmouth area
+    name: Monmouth area
     loop: 4
     state: Oregon
     date: '2025-09-13'
@@ -1273,7 +1273,7 @@ features:
     coordinates: [-96.57167, 39.18361]
 - type: Feature
   properties:
-    name: Harvest Hosts request, Overland Park
+    name: Overland Park
     loop: 4
     state: Kansas
     date: '2025-10-06'
@@ -1697,7 +1697,7 @@ features:
     coordinates: [-94.88358, 39.05973]
 - type: Feature
   properties:
-    name: Iowa City event
+    name: Iowa City
     loop: 7
     state: Iowa
     date: '2025-11-28'
@@ -1730,7 +1730,7 @@ features:
     coordinates: [-95.86083, 41.26194]
 - type: Feature
   properties:
-    name: Harvest Hosts stay, Lincoln area
+    name: Lincoln area
     loop: 7
     state: Nebraska
     date: '2025-11-29'
@@ -1828,7 +1828,7 @@ features:
     coordinates: [-113.026514, 37.298393]
 - type: Feature
   properties:
-    name: Harvest Hosts stay, Hurricane area
+    name: Hurricane area
     loop: 7
     state: Utah
     date: '2025-12-05'
@@ -1877,7 +1877,7 @@ features:
     coordinates: [-117.134395, 36.487537]
 - type: Feature
   properties:
-    name: Harvest Hosts stay, Twentynine Palms area
+    name: Twentynine Palms area
     loop: 7
     state: California
     date: '2025-12-09'
@@ -1906,7 +1906,7 @@ features:
     coordinates: [-111.1979, 32.2577]
 - type: Feature
   properties:
-    name: Harvest Hosts request, Tucson area
+    name: Tucson area
     loop: 7
     state: Arizona
     date: '2025-12-10'
@@ -2101,7 +2101,7 @@ features:
     coordinates: [-85.65983, 30.15946]
 - type: Feature
   properties:
-    name: Lake Placid area stop
+    name: Lake Placid area
     loop: 8
     state: Florida
     date: '2026-01-22'
@@ -2132,7 +2132,7 @@ features:
     coordinates: [-81.84059, 26.62168]
 - type: Feature
   properties:
-    name: Hipcamp stay, Alva area
+    name: Alva area
     loop: 8
     state: Florida
     date: '2026-01-29'
@@ -2161,7 +2161,7 @@ features:
     coordinates: [-81.78163, 24.55524]
 - type: Feature
   properties:
-    name: Harvest Hosts stay, Miami area
+    name: Miami area
     loop: 8
     state: Florida
     date: '2026-02-02'
@@ -2248,7 +2248,7 @@ features:
     coordinates: [-81.58257, 28.41167]
 - type: Feature
   properties:
-    name: Harvest Hosts stay, Florida
+    name: Florida
     loop: 8
     state: Florida
     date: '2026-02-13'
@@ -2323,7 +2323,7 @@ features:
     coordinates: [-80.84313, 35.22709]
 - type: Feature
   properties:
-    name: Harvest Hosts request, Charlotte area
+    name: Charlotte area
     loop: 8
     state: North Carolina
     date: '2026-02-24'
@@ -2335,7 +2335,7 @@ features:
     coordinates: [-80.84313, 35.22709]
 - type: Feature
   properties:
-    name: Columbus (location unspecified)
+    name: Columbus
     loop: 8
     date: '2026-02-25'
   geometry: null

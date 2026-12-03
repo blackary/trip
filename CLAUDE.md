@@ -15,8 +15,8 @@ The key is visible in the JavaScript and tile requests, so use a browser key wit
 - `trip.yml` is a GeoJSON FeatureCollection written in YAML. The optional `loops` section gives each numbered loop a display name, summary and optional `dates` label. Set `connect: false` for a group of separate outings to hide the lines between those stops. Use `routeThrough` to end a route line at a specific stop number while keeping subsequent pins visible. Use `estimatedAfter` to draw the leg after that stop with a dashed line.
 - Set `unvisitedStates` to the full state names omitted from the confirmed trip-wide visits. Without this field, visits come from confirmed stops in the itinerary.
 - Keep features in travel order within each loop. Each stop needs a `name`, a positive integer `loop`, and a `geometry` beside `properties`. A point stores coordinates as longitude, then latitude. Use `geometry: null` when the export gives no reliable location. The stop will still appear in the itinerary.
-- Set `future: true` to mark a planned or unconfirmed stop.
-- Use the optional `state` field with a full state name if a coordinate near a boundary is classified incorrectly. Add an optional ISO `date` and `note` for display in the itinerary and map popup. For town-level pins, set `approximate: true` and `locality` to the town name.
+- Set `future: true` to leave a stop off the driving line while retaining its pin and itinerary entry.
+- Use the optional `state` field with a full state name if a coordinate near a boundary is classified incorrectly. An optional ISO `date` appears with the stop name. Optional `note` and `locality` fields are searchable. For town-level pins, set `approximate: true` and `locality` to the town name.
 - Route lines connect successive mapped stops on the driving itinerary. Mark a side trip with `offRoute: true` to show its pin without connecting the route through it.
 - The map shows the selected loop's stops. State colors and visit progress reflect the full trip. Washington, D.C., and Puerto Rico can have map stops without affecting the 50-state tally.
 
