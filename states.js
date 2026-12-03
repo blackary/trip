@@ -1,10 +1,5 @@
 const nonStates = new Set(["District of Columbia", "Puerto Rico"]);
 
-const statusLabels = {
-  stop: "Stop",
-  planned: "Unconfirmed",
-};
-
 // Check a ring with ray casting, counting points on its edge as inside.
 function ringContains([x, y], ring) {
   let inside = false;
