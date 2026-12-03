@@ -100,12 +100,13 @@ features:
     state: Michigan
     date: '2025-05-16'
     locality: Holland
+    note: Friendly hosts and an easy spot to pull in with the RV.
   geometry:
     type: Point
     coordinates: [-86.126433, 42.681438]
 - type: Feature
   properties:
-    name: Mackinaw Mill Creek Campground
+    name: Mackinaw Mill Creek Camping
     loop: 1
     state: Michigan
     date: '2025-05-17'
@@ -113,16 +114,6 @@ features:
   geometry:
     type: Point
     coordinates: [-84.685631, 45.750717]
-- type: Feature
-  properties:
-    name: Big Bay State Park
-    loop: 1
-    state: Wisconsin
-    date: '2025-05-19'
-    locality: La Pointe
-  geometry:
-    type: Point
-    coordinates: [-90.673911, 46.795144]
 - type: Feature
   properties:
     name: Apostle Islands National Lakeshore
@@ -137,11 +128,23 @@ features:
     coordinates: [-90.660457, 46.962405]
 - type: Feature
   properties:
-    name: Rocky Top Acres
+    name: Big Bay State Park Family Campground
+    loop: 1
+    state: Wisconsin
+    date: '2025-05-20'
+    locality: La Pointe
+    note: The campground reservation began May 20.
+  geometry:
+    type: Point
+    coordinates: [-90.673911, 46.795144]
+- type: Feature
+  properties:
+    name: Rockie Top Acres
     loop: 1
     state: Minnesota
     date: '2025-05-22'
     locality: Spring Valley
+    note: The kids helped with farm chores each day.
   geometry:
     type: Point
     coordinates: [-92.397067, 43.804426]
@@ -223,6 +226,7 @@ features:
     state: Ohio
     date: '2025-06-14'
     locality: Dayton
+    note: A farm stop near Dayton on the first leg of the trip.
   geometry:
     type: Point
     coordinates: [-84.215106, 39.83833]
@@ -446,10 +450,12 @@ features:
     loop: 3
     state: Vermont
     date: '2025-07-08'
-    locality: East Calais
+    locality: Woodbury
+    approximate: true
+    note: The host’s maple syrup coffee was a highlight.
   geometry:
     type: Point
-    coordinates: [-72.41488, 44.41602]
+    coordinates: [-72.49483, 44.37589]
 - type: Feature
   properties:
     name: Goodrich's Maple Farm
@@ -457,6 +463,7 @@ features:
     state: Vermont
     date: '2025-07-09'
     locality: Cabot
+    note: The owner took us on a tour of the maple farm.
   geometry:
     type: Point
     coordinates: [-72.258046, 44.379223]
@@ -539,13 +546,15 @@ features:
     coordinates: [-68.305992, 44.242233]
 - type: Feature
   properties:
-    name: Harold Parker State Forest
+    name: Loraine Campground at Harold Parker State Forest
     loop: 3
     state: Massachusetts
     date: '2025-07-15'
+    locality: Andover
+    note: The campground inside Harold Parker State Forest.
   geometry:
     type: Point
-    coordinates: [-71.07673, 42.616753]
+    coordinates: [-71.10028, 42.60556]
 - type: Feature
   properties:
     name: Boston
@@ -743,19 +752,19 @@ features:
     loop: 3
     state: New Jersey
     date: '2025-07-26'
-    locality: Mount Royal
+    locality: East Greenwich Township
   geometry:
     type: Point
     coordinates: [-75.21267, 39.809525]
 - type: Feature
   properties:
-    name: Milford
+    name: Abbotts & Oak Farms
     loop: 3
     state: Delaware
     date: '2025-07-29'
-    future: true
     approximate: true
     locality: Milford
+    note: A farm stop near Milford.
   geometry:
     type: Point
     coordinates: [-75.42797, 38.91261]
@@ -865,12 +874,13 @@ features:
     coordinates: [-97.55035, 44.38747]
 - type: Feature
   properties:
-    name: Fluffy Fields Vineyard and Winery
+    name: Fluffy Fields Vineyard & Winery
     loop: 4
     state: North Dakota
     date: '2025-08-17'
     approximate: true
     locality: Dickinson
+    note: Friendly hosts and wine at the Dickinson vineyard.
   geometry:
     type: Point
     coordinates: [-102.78962, 46.87918]
@@ -967,6 +977,8 @@ features:
     date: '2025-08-23'
     approximate: true
     locality: Thermopolis
+    future: true
+    note: The booking for this stop was canceled.
   geometry:
     type: Point
     coordinates: [-108.21204, 43.64607]
@@ -1005,7 +1017,7 @@ features:
     coordinates: [-110.82863, 44.45967]
 - type: Feature
   properties:
-    name: Yellowstone Hot Springs Resort
+    name: Yellowstone Hot Springs Resort RV & Campground
     loop: 4
     state: Montana
     date: '2025-08-27'
@@ -1037,16 +1049,6 @@ features:
     coordinates: [-113.800931, 48.684147]
 - type: Feature
   properties:
-    name: Lost Johnny Point Campground
-    loop: 4
-    state: Montana
-    date: '2025-09-01'
-    locality: Hungry Horse
-  geometry:
-    type: Point
-    coordinates: [-113.96373, 48.31024]
-- type: Feature
-  properties:
     name: Walmart
     loop: 4
     state: Montana
@@ -1056,6 +1058,17 @@ features:
   geometry:
     type: Point
     coordinates: [-114.16317, 47.69355]
+- type: Feature
+  properties:
+    name: Lost Johnny Point Campground
+    loop: 4
+    state: Montana
+    date: '2025-09-03'
+    locality: Hungry Horse
+    note: On Hungry Horse Reservoir. The revised reservation began September 3.
+  geometry:
+    type: Point
+    coordinates: [-113.96373, 48.31024]
 - type: Feature
   properties:
     name: Coeur d'Alene
@@ -1091,6 +1104,7 @@ features:
     future: true
     approximate: true
     locality: Winthrop
+    note: The booking for this stop was canceled.
   geometry:
     type: Point
     coordinates: [-120.1862, 48.47792]
@@ -1130,12 +1144,13 @@ features:
     coordinates: [-123.820854, 47.504959]
 - type: Feature
   properties:
-    name: Forks area
+    name: Camp Clearwater
     loop: 4
     state: Washington
     date: '2025-09-10'
     approximate: true
     locality: Forks
+    note: A campsite in the Forks area while exploring the Olympic Peninsula.
   geometry:
     type: Point
     coordinates: [-124.38549, 47.95036]
@@ -1152,7 +1167,7 @@ features:
     coordinates: [-121.704388, 46.860754]
 - type: Feature
   properties:
-    name: Packwood area
+    name: Private RV parking near Mount Rainier
     loop: 4
     state: Washington
     date: '2025-09-12'
@@ -1186,16 +1201,16 @@ features:
     coordinates: [-124.05345, 44.63678]
 - type: Feature
   properties:
-    name: Monmouth area
+    name: Ankeny Hill Getaway
     loop: 4
     state: Oregon
     date: '2025-09-13'
-    future: true
     approximate: true
-    locality: Monmouth
+    locality: Salem area
+    note: A scenic spot with easy RV parking. The pin shows the Salem area.
   geometry:
     type: Point
-    coordinates: [-123.23399, 44.84845]
+    coordinates: [-123.0351, 44.9429]
 - type: Feature
   properties:
     name: Crater Lake National Park
@@ -1208,7 +1223,7 @@ features:
     coordinates: [-122.133841, 42.940659]
 - type: Feature
   properties:
-    name: Lemolo Lake / Crater Lake North KOA
+    name: Lemolo Lake / Crater Lake North KOA Holiday
     loop: 4
     state: Oregon
     date: '2025-09-14'
@@ -1228,7 +1243,7 @@ features:
     coordinates: [-124.031813, 41.372373]
 - type: Feature
   properties:
-    name: Chinook RV Park
+    name: Chinook RV Resort
     loop: 4
     state: California
     date: '2025-09-16'
@@ -1357,6 +1372,17 @@ features:
     coordinates: [-107.78312, 39.5347]
 - type: Feature
   properties:
+    name: Grand Lake / Rocky Mountain National Park KOA Journey
+    loop: 4
+    state: Colorado
+    date: '2025-09-30'
+    locality: Grand Lake
+    note: At the western approach to Rocky Mountain National Park.
+  geometry:
+    type: Point
+    coordinates: [-105.83977, 40.25572]
+- type: Feature
+  properties:
     name: Rocky Mountain National Park
     loop: 4
     state: Colorado
@@ -1446,9 +1472,9 @@ features:
     loop: 4
     state: Illinois
     date: '2025-10-08'
-    future: true
     approximate: true
     locality: Sauget
+    note: An RV stop at the Gateway Grizzlies ballpark.
   geometry:
     type: Point
     coordinates: [-90.18483, 38.59644]
@@ -1495,7 +1521,7 @@ features:
     coordinates: [-80.31923, 40.75201]
 - type: Feature
   properties:
-    name: Watkins Glen KOA
+    name: Watkins Glen / Corning KOA Resort
     loop: 5
     state: New York
     date: '2025-10-18'
@@ -1547,7 +1573,7 @@ features:
     coordinates: [-80.31923, 40.75201]
 - type: Feature
   properties:
-    name: Watkins Glen KOA
+    name: Watkins Glen / Corning KOA Resort
     loop: 6
     state: New York
     date: '2025-10-18'
@@ -1686,6 +1712,7 @@ features:
     date: '2025-11-14'
     approximate: true
     locality: Plain City
+    note: The breakfast buffet was a highlight.
   geometry:
     type: Point
     coordinates: [-83.26742, 40.10756]
@@ -1757,9 +1784,9 @@ features:
     loop: 7
     state: Louisiana
     date: '2025-11-17'
-    future: true
     approximate: true
     locality: Slidell
+    note: A quiet spot in Slidell and a base for visiting New Orleans.
   geometry:
     type: Point
     coordinates: [-89.78117, 30.27519]
@@ -1834,6 +1861,7 @@ features:
     date: '2025-11-23'
     approximate: true
     locality: Oklahoma City
+    note: Three nights with friendly hosts and their animals.
   geometry:
     type: Point
     coordinates: [-97.51643, 35.46756]
@@ -1890,6 +1918,7 @@ features:
     date: '2025-11-28'
     approximate: true
     locality: Iowa City
+    note: A roomy parking lot in Iowa City. We headed out early the next morning.
   geometry:
     type: Point
     coordinates: [-91.53017, 41.66113]
@@ -1973,6 +2002,7 @@ features:
     loop: 7
     state: Arizona
     date: '2025-12-02'
+    locality: Grand Canyon South Rim
   geometry:
     type: Point
     coordinates: [-112.115001, 36.052812]
@@ -2008,7 +2038,7 @@ features:
     coordinates: [-113.026514, 37.298393]
 - type: Feature
   properties:
-    name: Hurricane area
+    name: The Farm
     loop: 7
     state: Utah
     date: '2025-12-05'
@@ -2044,6 +2074,7 @@ features:
     loop: 7
     state: California
     date: '2025-12-07'
+    locality: Furnace Creek
   geometry:
     type: Point
     coordinates: [-116.868158, 36.465754]
@@ -2059,7 +2090,7 @@ features:
     coordinates: [-117.134395, 36.487537]
 - type: Feature
   properties:
-    name: Twentynine Palms area
+    name: Wonder Why
     loop: 7
     state: California
     date: '2025-12-09'
@@ -2119,6 +2150,8 @@ features:
     date: '2025-12-12'
     approximate: true
     locality: Alamogordo
+    future: true
+    note: The booking for this stop was canceled.
   geometry:
     type: Point
     coordinates: [-105.96027, 32.89953]
@@ -2155,7 +2188,7 @@ features:
     coordinates: [-98.49363, 29.42412]
 - type: Feature
   properties:
-    name: San Antonio KOA
+    name: San Antonio / Alamo KOA Holiday
     loop: 7
     state: Texas
     date: '2025-12-14'
@@ -2202,6 +2235,7 @@ features:
     date: '2025-12-16'
     approximate: true
     locality: Grand Prairie
+    note: The Grand Prairie attraction also hosted our RV.
   geometry:
     type: Point
     coordinates: [-96.99778, 32.74596]
@@ -2246,15 +2280,16 @@ features:
     coordinates: [-86.58594, 34.7304]
 - type: Feature
   properties:
-    name: Piper And Leaf Tea
+    name: Piper and Leaf Tea Co.
     loop: 8
     state: Alabama
     date: '2026-01-15'
     approximate: true
-    locality: Huntsville
+    locality: Lacey’s Spring
+    note: Easy RV parking and good coffee at the tea farm south of Huntsville.
   geometry:
     type: Point
-    coordinates: [-86.58594, 34.7304]
+    coordinates: [-86.60416, 34.53426]
 - type: Feature
   properties:
     name: Pensacola
@@ -2329,7 +2364,7 @@ features:
     coordinates: [-81.84059, 26.62168]
 - type: Feature
   properties:
-    name: Alva area
+    name: Equestrian Retreat (Palm Paradise)
     loop: 8
     state: Florida
     date: '2026-01-29'
@@ -2360,7 +2395,7 @@ features:
     coordinates: [-81.78163, 24.55524]
 - type: Feature
   properties:
-    name: Miami area
+    name: New Life Sanctuary
     loop: 8
     state: Florida
     date: '2026-02-02'
@@ -2403,7 +2438,7 @@ features:
     coordinates: [-80.09421, 26.93422]
 - type: Feature
   properties:
-    name: Fort Pierce Downtown KOA
+    name: Fort Pierce Downtown KOA Journey
     loop: 8
     state: Florida
     date: '2026-02-06'
@@ -2457,6 +2492,17 @@ features:
     coordinates: [-81.58257, 28.41167]
 - type: Feature
   properties:
+    name: The Campsites at Disney’s Fort Wilderness Resort
+    loop: 8
+    state: Florida
+    date: '2026-02-10'
+    locality: Lake Buena Vista
+    note: Our campground for the Walt Disney World visit.
+  geometry:
+    type: Point
+    coordinates: [-81.55989, 28.41027]
+- type: Feature
+  properties:
     name: Florida
     loop: 8
     state: Florida
@@ -2493,7 +2539,6 @@ features:
     loop: 8
     state: Georgia
     date: '2026-02-16'
-    future: true
     approximate: true
     locality: Thunderbolt
   geometry:
@@ -2511,7 +2556,7 @@ features:
     coordinates: [-79.93275, 32.77632]
 - type: Feature
   properties:
-    name: James Island County Park Campground
+    name: The Campground at James Island County Park
     loop: 8
     state: South Carolina
     date: '2026-02-17'
@@ -2542,11 +2587,10 @@ features:
     coordinates: [-80.84313, 35.22709]
 - type: Feature
   properties:
-    name: Charlotte area
+    name: River Relaxation
     loop: 8
     state: North Carolina
     date: '2026-02-24'
-    future: true
     approximate: true
     locality: Charlotte
   geometry:
