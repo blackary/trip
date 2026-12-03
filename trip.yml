@@ -23,8 +23,9 @@ loops:
     dates: Oct 16–Nov 3, 2025
   6:
     name: Mid-Atlantic
-    summary: An overlapping itinerary through Pennsylvania, Williamsburg, and the Outer Banks.
+    summary: The route line ends at Williamsburg. The export leaves the order of the later stops unclear.
     dates: Oct 17–Nov 16, 2025
+    routeThrough: 7
   7:
     name: Southwest
     summary: Through the South and Plains to the Colorado Plateau, California deserts, and Texas.
@@ -33,10 +34,6 @@ loops:
     name: Southeast & Florida
     summary: The Gulf Coast, South Florida and the Keys, then Savannah and Charleston.
     dates: Jan 14–Feb 26, 2026
-  9:
-    name: Bozeman
-    summary: A standalone pin in the export, with no travel date.
-    connect: false
 features:
 - type: Feature
   properties:
@@ -2406,12 +2403,3 @@ features:
   geometry:
     type: Point
     coordinates: [-86.90807, 40.42587]
-- type: Feature
-  properties:
-    name: Bozeman
-    loop: 9
-    state: Montana
-    future: true
-  geometry:
-    type: Point
-    coordinates: [-111.02578, 45.68743]

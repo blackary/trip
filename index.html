@@ -72,7 +72,7 @@
                 <span><i class="legend-dot stop"></i> Other stop</span>
                 <span id="planned-key" hidden><i class="legend-dot planned"></i> Unconfirmed</span>
               </div>
-              <small>Lines connect mapped stops on the driving route.</small>
+              <small>Lines show the order of mapped stops.</small>
             </div>
           </div>
           <div class="itinerary">
@@ -81,6 +81,11 @@
               <p id="loop-description"></p>
               <label class="sr-only" for="stop-search">Search stops</label>
               <input type="search" id="stop-search" placeholder="Search stops or states">
+              <div id="stop-browser" class="stop-browser" role="group" aria-label="Browse mapped stops" hidden>
+                <button type="button" id="previous-stop" aria-label="Previous stop">← Previous</button>
+                <output id="browse-status" aria-live="polite"></output>
+                <button type="button" id="next-stop" aria-label="Next stop">Next →</button>
+              </div>
             </div>
             <div id="itinerary-body" class="itinerary-body">
               <p id="stop-count" class="sr-only" role="status"></p>
@@ -94,14 +99,13 @@
     <section id="states" class="section states-section" aria-labelledby="states-title" hidden>
       <p class="eyebrow"><span aria-hidden="true"></span> The goal</p>
       <div class="section-heading">
-        <h2 id="states-title">A night in every state</h2>
+        <h2 id="states-title">States we visited</h2>
         <p>Visits reflect the full trip. Overnight labels follow the selected itinerary section.</p>
       </div>
       <div class="tracker">
         <div class="tracker-top">
           <div>
             <p id="tracker-progress" class="tracker-progress"></p>
-            <p id="tracker-scope" class="scope"></p>
           </div>
           <div id="state-filters" class="state-filters" role="group" aria-label="Filter states">
             <button type="button" data-status="all" aria-pressed="true">All states</button>

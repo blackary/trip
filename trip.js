@@ -11,6 +11,7 @@ let visitedStates;
 let selectedLoop = "all";
 let stateFilter = "all";
 let displayedStops = [];
+let browseStops = [];
 let scopedStatuses;
 let selectedStop;
 let map;
@@ -131,6 +132,8 @@ function renderStops() {
     [stop.name, stop.jurisdiction, stop.locality, stop.note, stopDetails(stop)]
       .some((value) => value?.toLocaleLowerCase().includes(query)),
   );
+  browseStops = results.filter(({ latlng }) => latlng);
+  renderStopBrowser();
   ui["stop-count"].textContent = `${results.length} stops shown`;
   if (!results.length) {
     ui["stop-list"].replaceChildren(element("p", "empty", "No stops match your search."));
@@ -156,9 +159,6 @@ function renderStates() {
     visited: visitedStates.has(name),
     overnight: scopedStatuses.get(name) === "overnight",
   }));
-  const overnight = stateRows.filter((state) => state.overnight).length;
-  const scope = selectedLoop === "all" ? "Entire trip" : `Through ${loopName(selectedLoop)}`;
-  ui["tracker-scope"].textContent = `${overnight} states with logged overnights · ${scope}`;
   for (const button of ui["state-filters"].querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.status === stateFilter));
   }
@@ -182,7 +182,9 @@ function renderStates() {
     });
   ui["state-list"].replaceChildren(...items);
   ui["state-empty"].hidden = items.length > 0;
-  ui["state-count"].textContent = `${items.length} states shown`;
+  ui["state-count"].textContent = stateFilter === "overnight"
+    ? "Showing states with overnight entries."
+    : `${items.length} states shown`;
 }
 
 function stateStyle(feature) {
@@ -255,9 +257,10 @@ function createRoute(loop) {
   const layer = L.layerGroup();
   const loopStops = stops.filter((stop) => stop.loop === loop && stop.latlng);
   const color = routeColors[loops.indexOf(loop) % routeColors.length];
-  const connectedStops = loopNames[loop]?.connect === false
+  const { connect, routeThrough = Infinity } = loopNames[loop] || {};
+  const connectedStops = connect === false
     ? []
-    : loopStops.filter((stop) => !stop.offRoute && stop.status !== "planned");
+    : loopStops.filter((stop) => stop.sequence <= routeThrough && !stop.offRoute && stop.status !== "planned");
   if (connectedStops.length > 1) {
     L.polyline(connectedStops.map(({ latlng }) => latlng), {
       color, weight: 2.5, opacity: .8, interactive: false,
@@ -304,9 +307,44 @@ function selectStop(id) {
   markers.get(selectedStop)?.getElement()?.classList.remove("selected");
   selectedStop = id;
   markers.get(id)?.getElement()?.classList.add("selected");
+  renderStopBrowser();
   for (const row of ui["stop-list"].querySelectorAll("[data-stop]")) {
     row.setAttribute("aria-current", String(row.dataset.stop === id));
   }
+}
+
+function renderStopBrowser() {
+  ui["stop-browser"].hidden = !map || !browseStops.length;
+  const index = browseStops.findIndex(({ id }) => id === selectedStop);
+  const position = index < 0
+    ? `${browseStops.length} mapped ${browseStops.length === 1 ? "stop" : "stops"}`
+    : `${index + 1} of ${browseStops.length}`;
+  const status = ui["browse-status"];
+  status.textContent = position;
+  if (index >= 0) status.append(element("span", "sr-only", ` · ${browseStops[index].name}`));
+}
+
+function showStop(id) {
+  const marker = markers.get(id);
+  if (!marker) return;
+  const mapBox = ui.map.getBoundingClientRect();
+  const visibleHeight = Math.min(mapBox.bottom, innerHeight) - Math.max(mapBox.top, 0);
+  if (visibleHeight < 120) {
+    ui.map.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "instant" : "smooth" });
+  }
+  map.stop();
+  map.setView(marker.getLatLng(), Math.max(map.getZoom(), 9), { animate: false });
+  marker.openPopup();
+}
+
+function browseStop(step) {
+  const count = browseStops.length;
+  if (!count) return;
+  const selected = browseStops.findIndex(({ id }) => id === selectedStop);
+  const next = selected === -1
+    ? (step < 0 ? count - 1 : 0)
+    : (selected + step + count) % count;
+  showStop(browseStops[next].id);
 }
 
 function fitRoute() {
@@ -387,16 +425,11 @@ async function initializeJournal() {
 
     renderLoopButtons();
     ui["stop-search"].addEventListener("input", renderStops);
+    ui["previous-stop"].addEventListener("click", () => browseStop(-1));
+    ui["next-stop"].addEventListener("click", () => browseStop(1));
     ui["stop-list"].addEventListener("click", (event) => {
       const row = event.target.closest("button[data-stop]");
-      if (!row || !map) return;
-      const marker = markers.get(row.dataset.stop);
-      const mapBox = ui.map.getBoundingClientRect();
-      if (mapBox.bottom <= 0 || mapBox.top >= innerHeight) {
-        ui.map.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "instant" : "smooth" });
-      }
-      map.setView(marker.getLatLng(), Math.max(map.getZoom(), 9), { animate: false });
-      marker.openPopup();
+      if (row) showStop(row.dataset.stop);
     });
     ui["state-filters"].addEventListener("click", (event) => {
       const button = event.target.closest("button[data-status]");
