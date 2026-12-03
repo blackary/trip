@@ -31,12 +31,6 @@
 
   <main class="wrap">
     <section class="hero" aria-labelledby="title">
-      <div class="hero-intro">
-        <p class="eyebrow"><span aria-hidden="true"></span> A family RV trip · 2025–2026</p>
-        <h1 id="title">The long way <em>home.</em></h1>
-        <p class="intro">We set out from Indiana in our RV with one goal in mind: spend at least one night in every state. Here’s where the road took us.</p>
-        <a class="primary-link" href="#route">Explore our route <span aria-hidden="true">↓</span></a>
-      </div>
       <figure class="hero-image">
         <img src="assets/acadia.webp" alt="Waves crashing on the rocky Schoodic Peninsula at sunset" width="1300" height="868" fetchpriority="high">
         <figcaption>
@@ -44,6 +38,12 @@
           <span>Schoodic Peninsula, Maine</span>
         </figcaption>
       </figure>
+      <div class="hero-intro">
+        <p class="eyebrow"><span aria-hidden="true"></span> A family RV trip · 2025–2026</p>
+        <h1 id="title">The long way home.</h1>
+        <p class="intro">We set out from Indiana in our RV with one goal in mind: spend at least one night in every state. Here’s where the road took us.</p>
+        <a class="primary-link" href="#route">Explore our route <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
 
     <dl class="trip-stats" aria-label="Trip totals">
@@ -101,7 +101,7 @@
       <p class="eyebrow"><span aria-hidden="true"></span> The goal</p>
       <div class="section-heading">
         <h2 id="states-title">States we visited</h2>
-        <p>Visits reflect the full trip. Overnight labels follow the selected itinerary section.</p>
+        <p>Select a state to explore its stops and find them on the route map.</p>
       </div>
       <div class="tracker">
         <div class="tracker-top">
@@ -117,6 +117,19 @@
         </div>
         <progress id="state-progress" max="50" value="0" aria-label="States visited"></progress>
         <p id="state-count" class="sr-only" role="status"></p>
+        <div id="state-map-card" class="state-map-card" hidden>
+          <svg id="state-map" viewBox="0 0 960 540" role="group" aria-label="Map of states visited"></svg>
+        </div>
+        <section id="state-detail" class="state-detail" aria-labelledby="state-detail-title" hidden>
+          <div class="state-detail-header">
+            <div>
+              <h3 id="state-detail-title" tabindex="-1"></h3>
+              <p id="state-detail-status"></p>
+            </div>
+            <button type="button" class="state-close" id="clear-state">Close</button>
+          </div>
+          <ul id="state-stop-list"></ul>
+        </section>
         <ul id="state-list" class="state-list"></ul>
         <p id="state-empty" class="empty" hidden>No states match this filter.</p>
       </div>

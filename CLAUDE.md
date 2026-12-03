@@ -27,3 +27,5 @@ Location data includes coordinates adapted from the [GeoNames US gazetteer](http
 - `index.html` and `styles.css` define the layout.
 - `trip.js` loads the journal and connects the Leaflet map, itinerary, and tracker.
 - `states.js` assigns coordinates to jurisdictions using `us-states.json` and rolls individual stop statuses up to states.
+
+- `state-map.json` contains the 50 state outlines projected from `us-states.json` with D3’s Albers USA projection. The state grid works independently of this file.
