@@ -1,13 +1,9 @@
 const nonStates = new Set(["District of Columbia", "Puerto Rico"]);
 
 const statusLabels = {
-  overnight: "Overnight",
-  stop: "Other stop",
+  stop: "Stop",
   planned: "Unconfirmed",
-  unlogged: "No stops logged",
 };
-
-const statusOrder = ["overnight", "stop", "planned", "unlogged"];
 
 // Check a ring with ray casting, counting points on its edge as inside.
 function ringContains([x, y], ring) {
@@ -31,16 +27,4 @@ function findJurisdiction(point, states) {
     return polygons.some(([outer, ...holes]) => ringContains(point, outer)
       && !holes.some((hole) => ringContains(point, hole)));
   })?.properties.name;
-}
-
-function getJurisdictionStatuses(stops) {
-  const statuses = new Map();
-  for (const { jurisdiction, status } of stops) {
-    if (!jurisdiction) continue;
-    const current = statuses.get(jurisdiction) || "unlogged";
-    if (statusOrder.indexOf(status) < statusOrder.indexOf(current)) {
-      statuses.set(jurisdiction, status);
-    }
-  }
-  return statuses;
 }

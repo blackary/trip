@@ -14,7 +14,6 @@ let selectedState;
 let stateTrigger;
 let displayedStops = [];
 let browseStops = [];
-let scopedStatuses;
 let selectedStop;
 let map;
 const routeLayers = new Map();
@@ -52,7 +51,7 @@ function loadStops(features) {
       || !Number.isInteger(properties.loop) || properties.loop < 1) {
       throw new Error(`Invalid trip stop at row ${index + 1}.`);
     }
-    const { name, loop, future, overnight, note, state, date, offRoute, approximate, locality } = properties;
+    const { name, loop, future, note, state, date, offRoute, approximate, locality } = properties;
     const sequence = (sequences.get(loop) || 0) + 1;
     sequences.set(loop, sequence);
     return {
@@ -66,7 +65,7 @@ function loadStops(features) {
       offRoute,
       approximate,
       locality,
-      status: future === true ? "planned" : overnight === true ? "overnight" : "stop",
+      status: future === true ? "planned" : "stop",
       note,
     };
   });
@@ -163,19 +162,17 @@ function renderStates() {
   const stateRows = tripStates.map((name) => ({
     name,
     visited: visitedStates.has(name),
-    overnight: scopedStatuses.get(name) === "overnight",
   }));
   for (const button of ui["state-filters"].querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.status === stateFilter));
   }
 
   const items = stateRows
-    .filter(({ visited, overnight }) => stateFilter === "all"
+    .filter(({ visited }) => stateFilter === "all"
       || (stateFilter === "visited" && visited)
-      || (stateFilter === "overnight" && overnight)
       || (stateFilter === "unvisited" && !visited))
     .sort((a, b) => Number(b.visited) - Number(a.visited) || a.name.localeCompare(b.name))
-    .map(({ name, visited, overnight }) => {
+    .map(({ name, visited }) => {
       const item = element("li", visited ? "visited" : "unvisited");
       const button = element("button", "state-card");
       button.type = "button";
@@ -186,16 +183,14 @@ function renderStates() {
       const details = element("span");
       const label = visited ? "Visited" : "Not visited";
       details.append(document.createTextNode(name));
-      details.append(element("small", "state-label", overnight ? `${label} · Overnight logged` : label));
+      details.append(element("small", "state-label", label));
       button.append(dot, details);
       item.append(button);
       return item;
     });
   ui["state-list"].replaceChildren(...items);
   ui["state-empty"].hidden = items.length > 0;
-  ui["state-count"].textContent = stateFilter === "overnight"
-    ? "Showing states with overnight entries."
-    : `${items.length} states shown`;
+  ui["state-count"].textContent = `${items.length} states shown`;
 }
 
 async function renderStateMap() {
@@ -472,9 +467,6 @@ function fitRoute() {
 
 function updateView() {
   displayedStops = selectedLoop === "all" ? stops : stops.filter(({ loop }) => loop === selectedLoop);
-  scopedStatuses = getJurisdictionStatuses(
-    selectedLoop === "all" ? stops : stops.filter(({ loop }) => loop <= selectedLoop),
-  );
   for (const button of ui.loops.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.loop === String(selectedLoop)));
   }
@@ -515,11 +507,13 @@ async function initializeJournal() {
     stops = loadStops(trip.features);
     loops = [...new Set(stops.map(({ loop }) => loop))].sort((a, b) => a - b);
     tripStates = jurisdictions.map(({ properties }) => properties.name).filter((name) => !nonStates.has(name));
-    const statuses = getJurisdictionStatuses(stops);
+    const statesWithStops = new Set(stops
+      .filter(({ status }) => status === "stop")
+      .map(({ jurisdiction }) => jurisdiction));
     const unvisited = Array.isArray(trip.unvisitedStates) ? new Set(trip.unvisitedStates) : null;
     visitedStates = new Set(tripStates.filter((name) => unvisited
       ? !unvisited.has(name)
-      : ["overnight", "stop"].includes(statuses.get(name))));
+      : statesWithStops.has(name)));
     ui["total-visited"].textContent = visitedStates.size;
     ui["tracker-progress"].textContent = `Visited ${visitedStates.size} of ${tripStates.length} states`;
     ui["state-progress"].max = tripStates.length;
