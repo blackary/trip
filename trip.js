@@ -53,7 +53,7 @@ function loadStops(features) {
       || !Number.isInteger(properties.loop) || properties.loop < 1) {
       throw new Error(`Invalid trip stop at row ${index + 1}.`);
     }
-    const { name, loop, future, note, state, date, offRoute, locality, visitId } = properties;
+    const { name, loop, future, note, state, date, offRoute, locality, visitId, estimatedLocation } = properties;
     const sequence = (sequences.get(loop) || 0) + 1;
     sequences.set(loop, sequence);
     return {
@@ -67,6 +67,7 @@ function loadStops(features) {
       date,
       dateLabel: date && Number.isFinite(Date.parse(date)) ? stopDateFormat.format(new Date(date)) : "",
       offRoute,
+      estimatedLocation: estimatedLocation === true,
       locality,
       future: future === true,
       note,
@@ -369,7 +370,7 @@ function createRoute(loop) {
   const { connect, routeThrough = Infinity, estimatedAfter = Infinity } = loopNames[loop] || {};
   const connectedStops = connect === false
     ? []
-    : loopStops.filter((stop) => stop.sequence <= routeThrough && !stop.offRoute && !stop.future);
+    : loopStops.filter((stop) => stop.sequence <= routeThrough && !stop.offRoute && !stop.future && !stop.estimatedLocation);
   const returnStart = connectedStops.findIndex((stop) => stop.sequence > estimatedAfter);
   const recorded = returnStart < 0 ? connectedStops : connectedStops.slice(0, returnStart);
   const estimated = returnStart < 0 ? [] : connectedStops.slice(Math.max(0, returnStart - 1));

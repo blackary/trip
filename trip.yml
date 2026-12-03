@@ -414,7 +414,12 @@ features:
     state: New York
     date: '2025-07-02'
     offRoute: true
-  geometry: null
+    estimatedLocation: true
+    locality: Niagara Falls area
+    note: Estimated near Niagara Falls, which was logged on the same day.
+  geometry:
+    type: Point
+    coordinates: [-79.0642, 43.0815]
 - type: Feature
   properties:
     name: Syracuse
@@ -602,7 +607,12 @@ features:
     state: Rhode Island
     date: '2025-07-21'
     offRoute: true
-  geometry: null
+    estimatedLocation: true
+    locality: Newport
+    note: Estimated near Newport, where Marble House was logged on the same day.
+  geometry:
+    type: Point
+    coordinates: [-71.3128, 41.4901]
 - type: Feature
   properties:
     name: Cabela's
@@ -1573,7 +1583,12 @@ features:
     loop: 6
     state: Maryland
     date: '2025-10-26'
-  geometry: null
+    estimatedLocation: true
+    locality: Frederick area
+    note: Estimated near Frederick, between the recorded Gettysburg and Williamsburg stops.
+  geometry:
+    type: Point
+    coordinates: [-77.4105, 39.4143]
 - type: Feature
   properties:
     name: Williamsburg
@@ -2414,7 +2429,12 @@ features:
     loop: 8
     state: Florida
     date: '2026-02-09'
-  geometry: null
+    estimatedLocation: true
+    locality: Vero Beach
+    note: Estimated at the Vero Beach store, near the other stop logged that day.
+  geometry:
+    type: Point
+    coordinates: [-80.4481, 27.6364]
 - type: Feature
   properties:
     name: Orlando
@@ -2441,7 +2461,12 @@ features:
     loop: 8
     state: Florida
     date: '2026-02-13'
-  geometry: null
+    estimatedLocation: true
+    locality: St. Augustine area
+    note: Estimated near St. Augustine, the next recorded stop.
+  geometry:
+    type: Point
+    coordinates: [-81.3193, 29.9008]
 - type: Feature
   properties:
     name: St. Augustine
@@ -2532,7 +2557,12 @@ features:
     name: Columbus
     loop: 8
     date: '2026-02-25'
-  geometry: null
+    estimatedLocation: true
+    state: Indiana
+    note: Estimated as Columbus, Indiana, on the return toward West Lafayette.
+  geometry:
+    type: Point
+    coordinates: [-85.9214, 39.2014]
 - type: Feature
   properties:
     name: West Lafayette
